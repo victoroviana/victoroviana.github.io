@@ -110,6 +110,69 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,4.6vw,3.6rem);
 .semgsap #pontos,.semgsap .trilho{display:none}
 .semgsap .cena .wrap{grid-template-columns:1fr}
 
+/* connect por dentro */
+.cx-topo{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
+.subst{list-style:none;border:1px solid var(--line);border-radius:18px;padding:8px 22px;background:var(--bg2)}
+.subst li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.subst li:last-child{border:0}
+.subst s{text-decoration:none;position:relative;color:#cfc9de}
+.subst s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:var(--roxo);transform:scaleX(var(--r,0));transform-origin:0 50%}
+.subst em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--lilas);white-space:nowrap}
+.janela{margin-top:64px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 40px 100px rgba(124,58,237,.18)}
+.jbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.jbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.jbar i:first-child{background:var(--roxo)}
+.jbar span{margin-left:12px;font-family:var(--mono);font-size:.72rem;color:var(--mut);background:var(--bg);border-radius:999px;padding:5px 14px;flex:1;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jabas{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.jabas button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.74rem;padding:8px 14px;border-radius:999px;color:var(--mut);white-space:nowrap;transition:.25s;position:relative;overflow:hidden}
+.jabas button.on{background:var(--roxo);color:#0b0710}
+.jabas button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#0b0710;transform-origin:0 50%;animation:enche 6s linear}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.jtela{position:relative;aspect-ratio:1440/900;background:#fff}
+.jtela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.jtela img.on{clip-path:inset(0 0 0 0);z-index:2}
+.jtela img.sai{clip-path:inset(0 0 0 0);z-index:1}
+.jleg{padding:16px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line)}
+.jleg b{font-family:var(--disp);font-weight:500}
+.jleg span{color:var(--mut);font-size:.92rem;flex:1;min-width:240px}
+.jleg small{font-family:var(--mono);font-size:.64rem;color:var(--mut);letter-spacing:.08em}
+.cx-n{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:64px 0}
+.cx-n div{background:var(--bg2);padding:22px}
+.cx-n b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,2.8vw,2.3rem);color:var(--roxo);line-height:1.1}
+.cx-n span{color:var(--mut);font-size:.84rem}
+.cx-h{font-family:var(--disp);font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
+.mods-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;perspective:1200px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden;transition:border-color .3s;transform-style:preserve-3d;will-change:transform}
+.md::before{content:"";position:absolute;width:260px;height:260px;left:var(--mx,50%);top:var(--my,0%);margin:-130px;background:radial-gradient(circle,rgba(168,85,247,.22),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.md:hover{border-color:var(--roxo)}
+.md:hover::before{opacity:1}
+.md h4{font-family:var(--disp);font-weight:700;font-size:1.05rem;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.md h4 small{font-family:var(--mono);font-weight:400;font-size:.66rem;color:var(--roxo)}
+.md p{color:#cfc9de;font-size:.92rem}
+.md .tec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--mut);font-size:.82rem}
+.md .tec::before{content:"</> ";font-family:var(--mono);color:var(--roxo)}
+.esteira{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px;padding-top:26px}
+.esteira::before,.esteira i{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.esteira i{background:linear-gradient(90deg,var(--roxo2),var(--lilas));transform-origin:0 50%;transform:scaleX(0)}
+.ps{position:relative;color:var(--mut);transition:color .4s}
+.ps::before{content:"";position:absolute;left:0;top:-26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.4s;z-index:1}
+.ps.on{color:#cfc9de}
+.ps.on::before{background:var(--roxo);border-color:var(--roxo);box-shadow:0 0 0 6px rgba(168,85,247,.18)}
+.ps b{display:block;font-family:var(--disp);font-weight:500;color:var(--txt);margin-bottom:4px;font-size:.95rem}
+.ps span{font-size:.84rem}
+.integ{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.integ .chip{border-color:var(--line);color:var(--mut);background:none}
+@media(max-width:900px){
+  .cx-topo{grid-template-columns:1fr;gap:28px}
+  .cx-n{grid-template-columns:1fr 1fr}
+  .cx-n div:last-child{grid-column:1/-1}
+  .mods-g{grid-template-columns:1fr}
+  .esteira{grid-template-columns:1fr;padding:0 0 0 30px;gap:22px}
+  .esteira::before,.esteira i{left:6px;right:auto;top:4px;bottom:4px;width:2px;height:auto;transform-origin:50% 0}
+  .esteira i{transform:scaleY(0);background:linear-gradient(var(--roxo2),var(--lilas))}
+  .ps::before{left:-30px;top:4px}
+}
+
 /* access: leque */
 .access{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .leque{position:relative;height:520px}
@@ -238,6 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <nav>
       <a href="#sobre">Sobre</a>
       <a href="#case">Case Connect</a>
+      <a href="#connect">Por dentro</a>
       <a href="#access">App</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#projetos">Projetos</a>
@@ -324,6 +388,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <canvas id="pontos" aria-hidden="true"></canvas>
     </div>
     <div class="trilho"><div class="wrap" id="trilho"><span class="on">01 CRM</span><span>02 Proposta</span><span>03 Contrato</span><span>04 Chamados</span><span>05 Financeiro</span></div></div>
+  </div>
+</section>
+
+<section class="ch" id="connect">
+  <div class="wrap">
+    <div class="cx-topo">
+      <div>
+        <p class="mono kicker rv">Sollus Connect por dentro</p>
+        <h2 class="rv">Meu maior projeto: <span class="roxo">um portal no lugar de cinco sistemas</span></h2>
+        <p class="lead rv">O Sollus Connect é o portal interno da Sollus, em produção na nuvem. Comercial, marketing, implantação, suporte, assistência técnica, contratos, financeiro e diretoria trabalham nele todos os dias. Projetei o banco, escrevi o backend e as telas, migrei os dados dos sistemas antigos e cuido do servidor e de cada publicação.</p>
+      </div>
+      <ul class="subst rv" id="subst" aria-label="Sistemas que o portal substituiu">
+        <li><s>osTicket</s><em>→ Tickets</em></li>
+        <li><s>Sistema PHP de contratos e financeiro</s><em>→ Contratos e Financeiro</em></li>
+        <li><s>Painel de formulários em PHP</s><em>→ Formulário de instalação</em></li>
+        <li><s>Página PHP de pesquisa de satisfação</s><em>→ Suporte</em></li>
+        <li><s>Atendimento por WhatsApp anterior</s><em>→ Chat</em></li>
+        <li><span>RD Station CRM e Marketing</span><em>substituição em andamento</em></li>
+      </ul>
+    </div>
+
+    <div class="janela rv" id="janela">
+      <div class="jbar"><i></i><i></i><i></i><span id="jurl">connect.exemplo/crm</span></div>
+      <div class="jabas" id="jabas" role="tablist"></div>
+      <div class="jtela" id="jtela"></div>
+      <div class="jleg"><b id="jtit"></b><span id="jdesc"></span><small>TELA REAL DO SISTEMA · DADOS FICTÍCIOS</small></div>
+    </div>
+
+    <div class="cx-n rv">
+      <div><b data-c="17">17</b><span>módulos em produção</span></div>
+      <div><b data-c="146">146</b><span>tabelas no banco de dados</span></div>
+      <div><b data-c="14103">14.103</b><span>negociações importadas do RD Station</span></div>
+      <div><b data-c="431">431</b><span>testes automatizados</span></div>
+      <div><b>8,8 s → 1,7 s</b><span>tempo para gerar o PDF de uma proposta, depois da otimização</span></div>
+    </div>
+
+    <h3 class="cx-h rv">O que cada módulo faz</h3>
+    <p class="lead rv">A primeira frase é o que a pessoa usa. A segunda, marcada com &lt;/&gt;, é o que tem por baixo.</p>
+    <div class="mods-g" id="modsG"></div>
+
+    <h3 class="cx-h rv" style="margin-top:80px">Como uma mudança chega à produção</h3>
+    <p class="lead rv">Ninguém é pego de surpresa: toda publicação passa pelo mesmo roteiro, feito por um único script.</p>
+    <div class="esteira" id="esteira"><i></i>
+      <div class="ps"><b>1 · Testes</b><span>O pytest roda inteiro. Se um teste falha, a publicação é cancelada.</span></div>
+      <div class="ps"><b>2 · Homologação</b><span>A mudança é conferida num ambiente isolado, com banco próprio e sem envios externos.</span></div>
+      <div class="ps"><b>3 · Aviso</b><span>Quem está usando o portal recebe um aviso com contagem regressiva.</span></div>
+      <div class="ps"><b>4 · Migração</b><span>O banco muda só por migração Alembic, nunca na inicialização.</span></div>
+      <div class="ps"><b>5 · Reinício</b><span>Gunicorn reinicia e as páginas abertas se recarregam sozinhas.</span></div>
+      <div class="ps"><b>6 · Novidades</b><span>A descrição da mudança é publicada no canal Atualizações do próprio portal.</span></div>
+    </div>
+
+    <h3 class="cx-h rv" style="margin-top:80px">Com o que ele conversa</h3>
+    <div class="integ rv"><span class="chip">RD Station</span><span class="chip">Meta Lead Ads</span><span class="chip">WordPress</span><span class="chip">WhatsApp</span><span class="chip">Google Meet</span><span class="chip">BrasilAPI</span><span class="chip">ReceitaWS</span><span class="chip">IMAP e SMTP</span><span class="chip">Playwright</span><span class="chip">LibreOffice</span><span class="chip">Redis</span><span class="chip">Nginx</span></div>
   </div>
 </section>
 
@@ -525,6 +642,40 @@ $$('#leg li').forEach(l=>{l.addEventListener('pointerenter',()=>acende(l.dataset
 $$('.anel span').forEach(s=>s.addEventListener('pointerenter',()=>acende(s.closest('.anel').dataset.a)));
 if(!semMov){let k=0;setInterval(()=>{if(!$('#orbita').matches(':hover')&&!$('#leg').matches(':hover'))acende(k++%3)},2600)}else acende(1);
 
+/* connect por dentro: janela com telas reais e cartões dos módulos */
+const telas=[['Início','connect-inicio.jpg','','Painel inicial com os indicadores de cada área e atalhos para os módulos.'],['CRM · Funil','connect-crm.jpg','crm','Negociações em kanban, com valor por etapa, temperatura, origem e próximo passo.'],['CRM · Métricas','connect-metricas.jpg','crm/metricas','Conversão por funil e por canal de marketing, e os motivos de perda.'],['Tempo de resposta','connect-tempo.jpg','crm/relatorios/tempo-lead','Quanto tempo o lead espera pelo primeiro contato, por faixa e por canal.'],['Nova proposta','connect-proposta.jpg','nova_proposta','Passo 4 do assistente: catálogo de equipamentos e o total calculado na hora.'],['Tickets','connect-tickets.jpg','sollus-tickets','Fila do helpdesk com setor, atendente, status e prioridade de cada chamado.'],['Flow','connect-flow.jpg','sollus-flow','Pedidos em andamento, fase a fase, da venda até a instalação.'],['Clientes','connect-clientes.jpg','clientes','Um cadastro por CNPJ ou CPF, mostrando em quais módulos o cliente aparece.'],['Marketing','connect-marketing.jpg','marketing/campanhas','Campanhas de e-mail com destinatários, abertura e clique.']];
+const modulos=[
+  ['Propostas','comercial','Assistente de 7 passos com prévia em tempo real. Gera o PDF, envia por e-mail e guarda cada edição como nova versão.','PDF com Playwright e Chromium numa fila própria; pacotes de venda recalculados todo dia a partir das propostas recentes.'],
+  ['CRM','comercial','Leads do site, do WhatsApp e do Meta Lead Ads caem em funis kanban e são distribuídos por roleta, região ou DDD.','Plugin WordPress próprio, webhooks de entrada e saída e relatório do tempo até o primeiro contato.'],
+  ['Marketing','marketing','Campanhas de e-mail, segmentações, automações, modelos e pontuação de leads.','Fila com limite de envios por hora, rastreio de abertura e clique e descadastro em um clique.'],
+  ['Tickets','suporte','O e-mail do cliente vira ticket e o agente responde pela web, com fila por departamento.','Leitura das caixas de e-mail a cada 5 minutos, SLA com alertas e distribuição automática.'],
+  ['Suporte e Assistência','técnica','Ordens de serviço, atendimentos remotos, orçamentos técnicos e atestados mensais.','Tabelas de OS de 7 filiais unificadas numa só; pesquisa de satisfação pública com link assinado.'],
+  ['Contratos','financeiro','Contratos de manutenção e locação, renovações em lote, cancelamentos e contas a receber.','Parcelas e visitas geradas automaticamente; importador do sistema antigo que roda de novo sem duplicar.'],
+  ['Financeiro','financeiro','Pendências e cota de faturamento por unidade, com PDF e e-mail.','Valores em Decimal e registro de antes e depois em cada alteração.'],
+  ['Clientes','todos','Um cadastro único por CNPJ ou CPF, com tudo o que o cliente tem em todos os módulos.','Sincronização noturna entre 9 fontes e nome oficial buscado na BrasilAPI.'],
+  ['Flow','implantação','O pedido é acompanhado fase a fase, da venda à instalação, com prazos e avisos.','Nasce sozinho quando a negociação é marcada como ganha no CRM.'],
+  ['Formulário de Instalação','cliente','Link público em que o cliente informa onde instalar e assina eletronicamente.','Assinatura com HMAC-SHA256 e código de confirmação enviado por WhatsApp.'],
+  ['Chat','atendimento','Central de atendimento por WhatsApp, com filas e robô de fluxo.','Sistema à parte embutido no portal, com login único.'],
+  ['Plataforma','base','Login, permissões por perfil, auditoria, configurações e agendador.','Cerca de 75 chaves de permissão e mais de 20 tarefas agendadas num serviço separado.']];
+$('#modsG').innerHTML=modulos.map(m=>`<article class="md"><h4>${m[0]}<small>${m[1]}</small></h4><p>${m[2]}</p><p class="tec">${m[3]}</p></article>`).join('');
+(function(){
+  if(!telas.length)return;const abas=$('#jabas'),tela=$('#jtela');let at=-1,giro;
+  abas.innerHTML=telas.map((t,i)=>`<button role="tab" data-i="${i}">${t[0]}</button>`).join('');
+  tela.innerHTML=telas.map((t,i)=>`<img ${i?'data-':''}src="img/${t[1]}" alt="Tela ${t[0]} do Sollus Connect" decoding="async">`).join('');
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$$('img[data-src]',tela).forEach(im=>{im.src=im.dataset.src});o.disconnect()}},{rootMargin:'900px'}).observe(tela);
+  const bs=$$('button',abas),ims=$$('img',tela);
+  function ver(i){if(i===at)return;ims.forEach((im,j)=>{im.classList.toggle('sai',j===at);im.classList.toggle('on',j===i)});
+    bs.forEach((b,j)=>b.classList.toggle('on',j===i));$('#jurl').textContent='connect.exemplo/'+telas[i][2];$('#jtit').textContent=telas[i][0];$('#jdesc').textContent=telas[i][3];at=i;
+    bs[i].scrollIntoView({block:'nearest',inline:'nearest'})}
+  function roda(){clearInterval(giro);if(!semMov)giro=setInterval(()=>ver((at+1)%telas.length),6000)}
+  abas.addEventListener('click',e=>{const b=e.target.closest('button');if(b){ver(+b.dataset.i);roda()}});
+  ims[0].classList.add('on');bs[0].classList.add('on');at=0;$('#jtit').textContent=telas[0][0];$('#jdesc').textContent=telas[0][3];
+  new IntersectionObserver(es=>es[0].isIntersecting?roda():clearInterval(giro),{threshold:.3}).observe(tela);
+})();
+if(fino&&!semMov)$$('.md').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg)`});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .5s,border-color .3s';c.style.transform='';setTimeout(()=>c.style.transition='',500)})});
+
 /* barra, progresso, brilho, botões magnéticos */
 const bar=$('#bar'),prog=$('#prog');
 addEventListener('scroll',()=>{bar.classList.toggle('on',scrollY>20);
@@ -656,6 +807,18 @@ if(temG){
       tr.forEach((e,i)=>e.classList.toggle('on',i<=k))}});
   ScrollTrigger.create({trigger:'#case',start:'top bottom',end:'bottom top',onToggle:s=>cena.liga(s.isActive)});
   addEventListener('resize',cena.tam);
+
+  // connect por dentro
+  gsap.fromTo('#subst s',{'--r':0},{'--r':1,stagger:.25,ease:'none',scrollTrigger:{trigger:'#subst',start:'top 80%',end:'bottom 55%',scrub:true}});
+  gsap.from('#subst em',{opacity:0,x:-14,stagger:.25,ease:'none',scrollTrigger:{trigger:'#subst',start:'top 78%',end:'bottom 50%',scrub:true}});
+  gsap.from('#janela',{rotateX:14,scale:.9,transformPerspective:1400,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:'#janela',start:'top 95%',end:'top 30%',scrub:true}});
+  $$('.cx-n b[data-c]').forEach(n=>{const o={v:0},fim=+n.dataset.c;n.textContent=0;
+    gsap.to(o,{v:fim,duration:1.8,ease:'power3.out',onUpdate:()=>n.textContent=Math.round(o.v).toLocaleString('pt-BR'),scrollTrigger:{trigger:n,start:'top 90%'}})});
+  gsap.from('.md',{opacity:0,y:60,rotateX:-18,duration:.8,ease:'power3.out',stagger:{each:.07,from:'start'},clearProps:'transform',scrollTrigger:{trigger:'#modsG',start:'top 82%'}});
+  const vert=innerWidth<900;
+  gsap.to('#esteira i',vert?{scaleY:1,ease:'none',scrollTrigger:{trigger:'#esteira',start:'top 70%',end:'bottom 60%',scrub:true}}:{scaleX:1,ease:'none',scrollTrigger:{trigger:'#esteira',start:'top 80%',end:'top 35%',scrub:true}});
+  $$('#esteira .ps').forEach((p,i,a)=>ScrollTrigger.create(vert?{trigger:p,start:'top 68%',onEnter:()=>p.classList.add('on'),onLeaveBack:()=>p.classList.remove('on')}
+    :{trigger:'#esteira',start:()=>`top ${80-45*(i/(a.length-1))}%`,onEnter:()=>p.classList.add('on'),onLeaveBack:()=>p.classList.remove('on')}));
 
   // access: telas abrem em leque
   const imgs=$$('#leque img'),meio=(imgs.length-1)/2,pequeno=innerWidth<900;
