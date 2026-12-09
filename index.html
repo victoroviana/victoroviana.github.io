@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Victor Viana · Sistemas que a empresa usa todo dia</title>
-<meta name="description" content="Portfólio de Victor Viana, desenvolvedor Python. Sollus Connect, Sollus Access e outros projetos.">
+<title>Victor Viana · Desenvolvedor Fullstack</title>
+<meta name="description" content="Portfólio de Victor Viana, desenvolvedor fullstack no Rio de Janeiro. Sollus Connect, Sollus Access e outros projetos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,13 +15,18 @@
   --disp:"Unbounded",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--roxo);color:#fff}
 .wrap{width:min(1120px,92vw);margin:0 auto}
 .mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .roxo{color:var(--roxo)}
+
+/* brilho que segue o mouse + progresso */
+#luz{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.13),transparent 62%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--roxo2),var(--lilas));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+main,footer{position:relative;z-index:2}
 
 /* barra */
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(8,7,12,.72);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -29,136 +34,203 @@ a{color:inherit;text-decoration:none}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--roxo),var(--roxo2));display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:.8rem;color:#fff}
 .bar nav{display:flex;gap:26px}
-.bar nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:color .2s}
-.bar nav a:hover{color:var(--lilas)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px);border-color:var(--roxo)}
+.bar nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:color .2s;position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--roxo);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.bar nav a:hover,.bar nav a.at{color:var(--lilas)}
+.bar nav a.at::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s;white-space:nowrap;will-change:transform}
+.btn:hover{border-color:var(--roxo)}
 .btn.pri{background:var(--roxo);border-color:var(--roxo);color:#0b0710;font-weight:500}
 .btn.pri:hover{background:var(--lilas)}
 .btn.claro{background:var(--txt);color:#0b0710;border-color:var(--txt)}
 
-/* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:120px 0 64px}
+/* topo */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:120px 0 56px;overflow:hidden}
 #rede{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
-.vivo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.vivo i{width:8px;height:8px;border-radius:50%;background:var(--roxo);box-shadow:0 0 0 0 rgba(168,85,247,.7);animation:pulso 2s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(168,85,247,0)}100%{box-shadow:0 0 0 0 rgba(168,85,247,0)}}
+.vivo{display:flex;align-items:center;gap:10px;margin-bottom:18px;min-height:1.4em}
+.vivo i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--roxo);animation:pulso 2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(168,85,247,.7)}70%{box-shadow:0 0 0 10px rgba(168,85,247,0)}100%{box-shadow:0 0 0 0 rgba(168,85,247,0)}}
+#digita::after{content:"▍";color:var(--roxo);animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
 h1{font-family:var(--disp);font-weight:800;font-size:clamp(3.2rem,13vw,10.5rem);line-height:.92;letter-spacing:-.04em}
-h1 span{display:block}
-h1 .v2{background:linear-gradient(90deg,var(--lilas),var(--roxo) 55%,var(--roxo2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .lt{display:inline-block;will-change:transform}
+h1 .v2 .lt{background:linear-gradient(180deg,var(--lilas),var(--roxo) 60%,var(--roxo2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-b{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:36px;flex-wrap:wrap}
-.hero-b p{max-width:520px;font-size:1.08rem;color:#cfc9de}
+.hero-b p{max-width:540px;font-size:1.08rem;color:#cfc9de}
 .hero-b p em{font-style:italic;color:var(--roxo)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap}
 
+/* faixa */
+.faixa{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.03);background:var(--bg2);position:relative;z-index:2}
+.faixa div{display:inline-block;animation:corre 38s linear infinite;font-family:var(--disp);font-weight:500;font-size:1.05rem;color:var(--mut)}
+.faixa b{color:var(--roxo);margin:0 22px;font-weight:500}
+@keyframes corre{to{transform:translateX(-50%)}}
+
 /* capitulos */
-section.ch{padding:120px 0;border-top:1px solid var(--line)}
-.kicker{margin-bottom:28px}
+section.ch{padding:120px 0}
+.kicker{margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--roxo)}
 h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:22px}
 .lead{max-width:640px;color:#cfc9de;font-size:1.05rem}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
 
 /* sobre */
-.sobre-t{font-family:var(--disp);font-weight:500;font-size:clamp(1.3rem,2.8vw,2.2rem);line-height:1.25;letter-spacing:-.02em;max-width:900px}
-.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:56px 0}
-.fatos div{background:var(--bg2);padding:22px}
-.fatos b{display:block;margin-top:8px;font-weight:500;font-size:1rem}
+.sobre-t{font-family:var(--disp);font-weight:500;font-size:clamp(1.3rem,2.8vw,2.2rem);line-height:1.28;letter-spacing:-.02em;max-width:940px}
+.sobre-t .w{display:inline-block;margin-right:.28em}
+.sobre-t .w.r{color:var(--roxo)}
+.fatos{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:56px 0}
+.fatos div{background:var(--bg2);padding:22px;transition:background .3s}
+.fatos div:hover{background:var(--card)}
+.fatos b{display:block;margin-top:8px;font-weight:500;font-size:.98rem}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .nums .n{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;color:var(--roxo)}
 .nums p{color:var(--mut);margin-top:8px;max-width:240px}
-.falta{display:inline-block;border:1px dashed var(--roxo);color:var(--lilas);border-radius:6px;padding:1px 8px;font-family:var(--mono);font-size:.78rem;letter-spacing:0;text-transform:none}
 
-/* case */
-.case{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-top:56px}
-.passos{display:flex;flex-direction:column;gap:6px}
-.passos button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid transparent;color:var(--mut);transition:.25s}
-.passos button span{font-family:var(--mono);font-size:.72rem}
-.passos button b{font-weight:500}
-.passos button.on{background:var(--card);border-color:var(--roxo);color:var(--txt)}
-.passos button.on span{color:var(--roxo)}
-.palco{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;min-height:360px;position:relative;overflow:hidden}
-.palco::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(168,85,247,.28),transparent 65%)}
-.palco h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.15;margin:12px 0 14px;position:relative}
-.palco p{color:#cfc9de;max-width:560px;position:relative}
-.palco pre{position:relative;margin-top:24px;background:#0a0810;border:1px solid var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:.8rem;color:var(--lilas);overflow:auto;line-height:1.7}
-.palco pre i{color:var(--mut);font-style:normal}
-.trilho{height:3px;background:var(--line);border-radius:3px;margin-top:28px;position:relative}
-.trilho i{position:absolute;inset:0 auto 0 0;background:var(--roxo);border-radius:3px;transition:width .5s}
-.fade{animation:fade .5s}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}}
-.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
-.chip{font-family:var(--mono);font-size:.74rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);transition:.2s}
-.chip:hover,.chip.on{border-color:var(--roxo);color:var(--lilas);background:rgba(168,85,247,.08)}
+/* case: cena presa */
+#case{padding:0}
+.cena{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;padding-top:64px;position:relative}
+.cena .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cena-t{position:relative;min-height:400px}
+.et{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
+.et.on{opacity:1;transform:none;pointer-events:auto}
+.et h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.03em;margin:14px 0 16px}
+.et p{color:#cfc9de;max-width:480px}
+.et .mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:.74rem;padding:7px 12px;border-radius:999px;border:1px solid var(--roxo);color:var(--lilas);background:rgba(168,85,247,.08)}
+#pontos{width:100%;height:min(62vh,560px);display:block}
+.trilho{position:absolute;left:0;right:0;bottom:28px}
+.trilho .wrap{display:flex;gap:10px}
+.trilho span{flex:1;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-top:10px;border-top:2px solid var(--line);transition:color .3s,border-color .3s}
+.trilho span.on{color:var(--lilas);border-color:var(--roxo)}
+.semgsap .cena{height:auto;padding:100px 0}
+.semgsap .cena-t{min-height:0}
+.semgsap .et{position:static;opacity:1;transform:none;margin-bottom:48px}
+.semgsap #pontos,.semgsap .trilho{display:none}
+.semgsap .cena .wrap{grid-template-columns:1fr}
 
-/* access */
-.access{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
-.telas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.telas img{width:100%;border-radius:14px;border:1px solid var(--line);transition:transform .35s}
-.telas img:nth-child(even){transform:translateY(26px)}
-.telas img:hover{transform:translateY(-6px) scale(1.03)}
+/* access: leque */
+.access{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.leque{position:relative;height:520px}
+.leque img{position:absolute;left:50%;top:50%;width:210px;margin:-190px 0 0 -105px;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6);will-change:transform}
+.push{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(300px,88%);background:rgba(20,17,29,.92);backdrop-filter:blur(8px);border:1px solid var(--roxo);border-radius:14px;padding:12px 14px;font-size:.84rem;z-index:5;opacity:0}
+.push b{display:block;font-size:.72rem;font-family:var(--mono);color:var(--lilas);margin-bottom:2px}
 .lista{list-style:none;margin:22px 0 28px}
 .lista li{padding:12px 0;border-bottom:1px solid var(--line);color:#cfc9de;display:flex;gap:12px}
 .lista li::before{content:"→";color:var(--roxo);font-family:var(--mono)}
 
-/* trajetoria */
-.painel{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
-.linha{display:grid;grid-template-columns:170px 1fr 2fr 120px;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:center;transition:background .2s}
-.linha:last-child{border:0}
-.linha:not(.cab):hover{background:var(--card)}
-.linha.cab{background:var(--bg2)}
-.linha .t{font-family:var(--mono);font-size:.82rem;color:var(--lilas)}
-.sit{font-family:var(--mono);font-size:.7rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);justify-self:start;color:var(--mut)}
-.sit.at{border-color:var(--roxo);color:var(--roxo)}
+/* trajetoria: linha do tempo */
+.tempo{position:relative;margin-top:64px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+.ano{position:sticky;top:30vh;align-self:start;font-family:var(--disp);font-weight:800;font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--roxo);letter-spacing:-.04em}
+.ano span{display:block}
+.ano small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--mut);-webkit-text-stroke:0;margin-top:10px;text-transform:uppercase}
+.fio{position:relative;padding-left:36px}
+.fio::before,.fio i{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.fio i{background:linear-gradient(var(--lilas),var(--roxo2));transform-origin:50% 0;transform:scaleY(0)}
+.marco{position:relative;padding:0 0 44px}
+.marco::before{content:"";position:absolute;left:-36px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .4s,background .4s,box-shadow .4s;z-index:1}
+.marco.on::before{border-color:var(--roxo);background:var(--roxo);box-shadow:0 0 0 6px rgba(168,85,247,.18)}
+.marco .t{font-family:var(--mono);font-size:.78rem;color:var(--lilas)}
+.marco h3{font-family:var(--disp);font-weight:700;font-size:1.25rem;margin:6px 0 4px;letter-spacing:-.02em}
+.marco .f{color:var(--txt);font-weight:500}
+.marco p{color:var(--mut);max-width:560px;margin-top:6px}
+.sit{display:inline-block;font-family:var(--mono);font-size:.66rem;padding:3px 9px;border-radius:999px;border:1px solid var(--roxo);color:var(--roxo);margin-left:8px;vertical-align:middle}
 
-/* projetos */
-.pj{display:grid;grid-template-columns:80px 1fr 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line)}
-.pj:last-child{border:0}
-.pj .num{font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--line);transition:color .3s}
-.pj:hover .num{color:var(--roxo)}
-.pj h3{font-family:var(--disp);font-weight:700;font-size:1.6rem;margin:8px 0 12px;letter-spacing:-.02em}
+/* projetos: cartoes que empilham */
+.pilha{margin-top:48px}
+.pj{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;margin-bottom:28px;min-height:480px;transform-origin:50% 0}
+.pj:nth-child(2){top:104px;background:#181327}
+.pj:nth-child(3){top:120px;background:#1c1530}
+.pj .num{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--roxo)}
+.pj h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);margin:10px 0 12px;letter-spacing:-.02em}
 .pj p{color:#cfc9de}
-.pj ul{list-style:none;color:var(--mut)}
-.pj ul li{padding:8px 0 8px 18px;position:relative}
-.pj ul li::before{content:"";position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:var(--roxo)}
-.pj .st{margin:14px 0 18px;color:var(--mut);font-family:var(--mono);font-size:.76rem}
+.pj ul{list-style:none;color:var(--mut);margin:16px 0}
+.pj ul li{padding:5px 0 5px 18px;position:relative}
+.pj ul li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--roxo)}
+.pj .st{margin:0 0 18px;color:var(--mut);font-family:var(--mono);font-size:.74rem}
 .lk{font-family:var(--mono);font-size:.8rem;color:var(--roxo);border-bottom:1px solid currentColor;padding-bottom:2px}
 .lk.off{color:var(--mut);border:0}
+.demo{background:#0b0911;border:1px solid var(--line);border-radius:18px;padding:26px 22px;position:relative;min-height:330px}
+.demo .rot{position:absolute;right:14px;top:-11px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:.62rem;color:var(--mut);letter-spacing:.08em}
+.prop .it{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.prop .it span:last-child{font-family:var(--mono);color:var(--lilas);white-space:nowrap}
+.prop .tot{display:flex;justify-content:space-between;margin-top:16px;font-family:var(--disp);font-weight:700}
+.prop .tot span:last-child{color:var(--roxo)}
+.prop .pdf{margin-top:18px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.76rem;color:var(--mut)}
+.prop .pdf i{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden;position:relative}
+.prop .pdf i::after{content:"";position:absolute;inset:0;background:var(--roxo);transform:scaleX(var(--p,0));transform-origin:0 50%}
+.prop .ok{color:#4ade80;opacity:0}
+.cel{width:210px;margin:0 auto;border:2px solid var(--line);border-radius:28px;padding:14px 10px;height:352px;background:linear-gradient(#120f1c,#0b0911);overflow:hidden;position:relative}
+.cel::before{content:"";display:block;width:60px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.ntf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:.72rem;margin-bottom:8px;line-height:1.35}
+.ntf b{display:block;color:var(--lilas);font-size:.66rem;font-family:var(--mono)}
+.chat{display:flex;flex-direction:column;gap:10px;justify-content:flex-end;min-height:286px;align-items:flex-start}
+.bal{max-width:78%;padding:10px 14px;border-radius:16px;font-size:.84rem;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bal.eu{align-self:flex-end;background:var(--roxo2);border-color:var(--roxo2);color:#fff;border-radius:16px;border-bottom-right-radius:4px}
+.bal.dig{display:inline-flex;gap:4px;padding:14px}
+.bal.dig i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:salta 1s infinite}
+.bal.dig i:nth-child(2){animation-delay:.15s}.bal.dig i:nth-child(3){animation-delay:.3s}
+@keyframes salta{30%{transform:translateY(-5px);background:var(--lilas)}}
 
-/* ferramentas */
-.ferr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.ferr div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.ferr h4{font-family:var(--disp);font-weight:500;font-size:1rem;margin-bottom:14px}
-.ferr .chips{display:flex;flex-wrap:wrap;gap:8px}
+/* ferramentas: orbitas */
+.orb-g{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.leg{list-style:none;margin-top:28px}
+.leg li{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);cursor:default;color:var(--mut)}
+.leg li b{font-family:var(--disp);font-weight:500;color:var(--txt);min-width:150px;transition:color .2s}
+.leg li.on b,.leg li:hover b{color:var(--roxo)}
+.orbita{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:0 auto;container-type:inline-size}
+.nucleo{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--lilas),var(--roxo) 45%,var(--roxo2));display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:4.2cqw;color:#0b0710;text-align:center;line-height:1.05;box-shadow:0 0 80px rgba(168,85,247,.5);animation:respira 5s ease-in-out infinite}
+@keyframes respira{50%{box-shadow:0 0 120px rgba(168,85,247,.8);scale:1.04}}
+.anel{position:absolute;inset:calc(50% - var(--r)*1cqw);border:1px dashed var(--line);border-radius:50%;animation:gira var(--d) linear infinite;transition:border-color .3s}
+.anel.rev{animation-direction:reverse}
+.anel.on{border-color:var(--roxo)}
+.orbita:hover .anel,.orbita:hover .anel span{animation-play-state:paused}
+.anel b{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translate(calc(var(--r)*1cqw))}
+.anel span{position:absolute;transform:translate(-50%,-50%) rotate(calc(-1*var(--a)));white-space:nowrap;font-family:var(--mono);font-size:max(9px,2.1cqw);font-weight:400;padding:.5em .9em;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--txt);animation:gira var(--d) linear infinite reverse;transition:border-color .3s,color .3s,background .3s}
+.anel.rev span{animation-direction:normal}
+.anel.on span,.anel span:hover{border-color:var(--roxo);color:var(--lilas);background:#1d1630}
+@keyframes gira{to{rotate:360deg}}
 
 /* contato */
-.fim{text-align:center;padding:140px 0}
-.fim h2{font-size:clamp(2.4rem,8vw,6.5rem)}
-.fim .acoes{justify-content:center;margin-top:36px}
+.fim{text-align:center;padding:150px 0 130px}
+.fim h2{font-size:clamp(1.9rem,7.2vw,6rem);cursor:default}
+.pl{display:inline-block;white-space:nowrap}
+.fim h2 .lt{display:inline-block;will-change:transform}
+.fim .acoes{justify-content:center;margin-top:40px}
 footer{border-top:1px solid var(--line);padding:28px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-@media(max-width:860px){
+@media(max-width:900px){
   .bar nav{display:none}
-  section.ch{padding:80px 0}
+  section.ch{padding:84px 0}
   .fatos{grid-template-columns:1fr 1fr}
+  .fatos div:last-child{grid-column:1/-1}
   .nums{grid-template-columns:1fr}
-  .case{grid-template-columns:1fr;gap:20px}
-  .passos{flex-direction:row;overflow-x:auto;padding-bottom:6px}
-  .passos button{flex:0 0 auto;padding:10px 14px}
-  .palco{padding:24px}
+  .cena .wrap{grid-template-columns:1fr;gap:8px}
+  .cena-t{min-height:310px;order:2}
+  #pontos{height:32vh;order:1}
+  .et h3{margin:8px 0 10px}
+  .et p{font-size:.93rem}
+  .et .mods{margin-top:12px}
+  .trilho{bottom:14px}
+  .trilho span{font-size:.54rem;letter-spacing:.02em}
   .access{grid-template-columns:1fr}
-  .linha{grid-template-columns:1fr 1fr;gap:6px 16px}
-  .linha.cab{display:none}
-  .pj{grid-template-columns:1fr;gap:14px}
-  .ferr{grid-template-columns:1fr}
+  .leque{height:420px}
+  .leque img{width:160px;margin:-145px 0 0 -80px}
+  .tempo{grid-template-columns:1fr}
+  .ano{display:none}
+  .pj{grid-template-columns:1fr;padding:26px;gap:24px;position:relative;top:auto!important}
+  .orb-g{grid-template-columns:1fr}
+  .orbita{width:min(420px,74vw)}
+  .fim{padding:110px 0 90px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="prog"></div>
+<div id="luz"></div>
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -169,8 +241,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#access">App</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#projetos">Projetos</a>
+      <a href="#ferramentas">Ferramentas</a>
     </nav>
-    <a class="btn claro" href="#contato">Fale comigo</a>
+    <a class="btn claro mag" href="#contato">Fale comigo</a>
   </div>
 </header>
 
@@ -178,49 +251,79 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="hero" id="topo">
   <canvas id="rede" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="vivo"><i></i><span class="mono">Em produção · 17 módulos · 431 testes automatizados</span></div>
-    <h1><span>Victor</span><span class="v2">Viana</span></h1>
+    <div class="vivo"><i></i><span class="mono">Fullstack · <span id="digita">do banco de dados à tela</span></span></div>
+    <h1 aria-label="Victor Viana"><span class="ln v1" aria-hidden="true">Victor</span><span class="ln v2" aria-hidden="true">Viana</span></h1>
     <div class="hero-b">
-      <p>Desenvolvo em Python os sistemas que uma empresa <em>usa todo dia</em>. Do lead à proposta, do contrato ao chamado, tudo no mesmo portal.</p>
+      <p>Sou desenvolvedor <em>fullstack</em>. Do banco de dados à tela, do servidor à loja de aplicativos: construo os sistemas que uma empresa usa todo dia.</p>
       <div class="acoes">
-        <a class="btn pri" href="#case">Ver o case Sollus Connect ↓</a>
-        <a class="btn" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn pri mag" href="#case">Ver o case Sollus Connect ↓</a>
+        <a class="btn mag" href="cv/Victor-Viana-Curriculo.pdf" download>Baixar CV ↓</a>
+        <a class="btn mag" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn mag" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </div>
 </section>
 
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+
 <section class="ch" id="sobre">
   <div class="wrap">
     <p class="mono kicker rv">01 — Sobre mim</p>
-    <p class="sobre-t rv">Vim do suporte de TI e hoje desenvolvo em Python. Construo, de ponta a ponta, o portal interno e o aplicativo da empresa onde trabalho: <span class="roxo">banco, backend, telas, testes e publicação.</span></p>
+    <p class="sobre-t" id="sobreT">Vim do suporte de TI e hoje sou desenvolvedor fullstack. Construo, de ponta a ponta, o portal interno e o aplicativo da empresa onde trabalho: |banco, backend, telas, testes e publicação.|</p>
     <div class="fatos rv">
       <div><span class="mono">Base</span><b>Rio de Janeiro, RJ</b></div>
       <div><span class="mono">Formação</span><b>Análise e Desenvolvimento de Sistemas na UniCarioca</b></div>
       <div><span class="mono">Agora</span><b>Sollus Tecnologia</b></div>
-      <div><span class="mono">Foco</span><b>Backend, mobile e IA</b></div>
+      <div><span class="mono">Foco</span><b>Fullstack: web, mobile e IA</b></div>
+      <div><span class="mono">Idiomas</span><b>Inglês avançado · Português nativo</b></div>
     </div>
     <div class="nums">
-      <div class="rv"><div class="n" data-n="17">0</div><p>módulos no Sollus Connect, de CRM a financeiro</p></div>
-      <div class="rv"><div class="n" data-n="431">0</div><p>testes automatizados com pytest</p></div>
-      <div class="rv"><div class="n" data-n="359">0</div><p>commits no repositório interno do portal</p></div>
+      <div class="rv"><div class="n" data-n="17">17</div><p>módulos no Sollus Connect, de CRM a financeiro</p></div>
+      <div class="rv"><div class="n" data-n="431">431</div><p>testes automatizados com pytest</p></div>
+      <div class="rv"><div class="n" data-n="359">359</div><p>commits no repositório interno do portal</p></div>
     </div>
   </div>
 </section>
 
-<section class="ch" id="case">
-  <div class="wrap">
-    <p class="mono kicker rv">02 — O caminho de um cliente</p>
-    <h2 class="rv">Um contato entra.<br><span class="roxo">Cinco módulos depois, vira rotina.</span></h2>
-    <p class="lead rv">O Sollus Connect acompanha o cliente desde o primeiro contato até o atendimento do dia a dia. Clique em cada etapa para seguir o caminho.</p>
-
-    <div class="case rv">
-      <div class="passos" id="passos" role="tablist"></div>
-      <div class="palco" id="palco" aria-live="polite"></div>
+<section id="case">
+  <div class="cena">
+    <div class="wrap">
+      <div class="cena-t" id="etapas">
+        <article class="et on">
+          <span class="mono">02 — Case Sollus Connect · etapa 1 de 5</span>
+          <h3>Um contato entra. <span class="roxo">Vira lead no funil.</span></h3>
+          <p>O lead chega pelo site ou pelo cadastro do comercial e cai no funil do CRM, com responsável, origem e o histórico de cada conversa.</p>
+          <div class="mods"><span class="chip">crm</span><span class="chip">marketing</span><span class="chip">clientes</span></div>
+        </article>
+        <article class="et">
+          <span class="mono">Etapa 2 de 5 · Proposta</span>
+          <h3>O lead recebe <span class="roxo">uma proposta.</span></h3>
+          <p>O vendedor escolhe equipamentos, sistemas e serviços da tabela de preços. O portal calcula os valores e gera o documento em PDF ou Word, pronto para enviar.</p>
+          <div class="mods"><span class="chip">propostas</span><span class="chip">clientes</span></div>
+        </article>
+        <article class="et">
+          <span class="mono">Etapa 3 de 5 · Contrato</span>
+          <h3>A proposta aceita <span class="roxo">vira contrato.</span></h3>
+          <p>O contrato nasce com os dados da proposta, segue um modelo de texto e fica acompanhado até a assinatura, com lembretes por e-mail.</p>
+          <div class="mods"><span class="chip">contratos</span><span class="chip">notificacoes</span></div>
+        </article>
+        <article class="et">
+          <span class="mono">Etapa 4 de 5 · Chamados</span>
+          <h3>O cliente passa a <span class="roxo">ser atendido.</span></h3>
+          <p>Instalações e pedidos de suporte viram chamados com responsável, prazo e histórico. A equipe vê o que está atrasado e o cliente é avisado a cada passo.</p>
+          <div class="mods"><span class="chip">chamados</span><span class="chip">sollus_tickets</span><span class="chip">suporte</span><span class="chip">chat</span></div>
+        </article>
+        <article class="et">
+          <span class="mono">Etapa 5 de 5 · Financeiro</span>
+          <h3>E tudo fecha <span class="roxo">no financeiro.</span></h3>
+          <p>O que foi vendido e contratado aparece no financeiro, e cada ação de cada usuário fica registrada na trilha de auditoria.</p>
+          <div class="mods"><span class="chip">financeiro</span><span class="chip">audit</span><span class="chip">notas</span></div>
+        </article>
+      </div>
+      <canvas id="pontos" aria-hidden="true"></canvas>
     </div>
-
-    <div class="mods rv" id="mods" aria-label="Módulos do Sollus Connect"></div>
+    <div class="trilho"><div class="wrap" id="trilho"><span class="on">01 CRM</span><span>02 Proposta</span><span>03 Contrato</span><span>04 Chamados</span><span>05 Financeiro</span></div></div>
   </div>
 </section>
 
@@ -229,7 +332,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <p class="mono kicker rv">03 — Na loja</p>
       <h2 class="rv">Sollus Access<br><span class="roxo">Escola</span></h2>
-      <p class="lead rv">Aplicativo para pais e responsáveis acompanharem o dia do aluno na escola. Publicado no Google Play.</p>
+      <p class="lead rv">Aplicativo para pais e responsáveis acompanharem o dia do aluno na escola. Feito em React Native e publicado no Google Play.</p>
       <ul class="lista rv">
         <li>Entradas e saídas do aluno, com hora e local de passagem</li>
         <li>Agenda de aulas e calendário escolar</li>
@@ -237,15 +340,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li>Avisos da escola e convites de eventos</li>
       </ul>
       <div class="acoes rv">
-        <a class="btn pri" href="https://play.google.com/store/apps/details?id=app.sollus.access&hl=pt_BR" target="_blank" rel="noopener">Ver no Google Play ↗</a>
-        <a class="btn" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Código ↗</a>
+        <a class="btn pri mag" href="https://play.google.com/store/apps/details?id=app.sollus.access&hl=pt_BR" target="_blank" rel="noopener">Ver no Google Play ↗</a>
+        <a class="btn mag" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Código ↗</a>
       </div>
     </div>
-    <div class="telas rv">
-      <img src="img/access-1.jpg" alt="Tela de entradas e saídas" loading="lazy">
-      <img src="img/access-2.jpg" alt="Tela de agenda de aulas" loading="lazy">
-      <img src="img/access-4.jpg" alt="Tela de liberação de saída" loading="lazy">
-      <img src="img/access-6.jpg" alt="Tela de avisos da escola" loading="lazy">
+    <div class="leque" id="leque">
+      <div class="push" id="push"><b>SOLLUS ACCESS · AGORA</b>Aluna Exemplo entrou às 07:20 pela Portaria Principal.</div>
+      <img src="img/access-1.jpg" alt="Tela de entradas e saídas">
+      <img src="img/access-2.jpg" alt="Tela de agenda de aulas">
+      <img src="img/access-4.jpg" alt="Tela de liberação de saída">
+      <img src="img/access-6.jpg" alt="Tela de avisos da escola">
     </div>
   </div>
 </section>
@@ -255,15 +359,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="mono kicker rv">04 — Trajetória</p>
     <h2 class="rv">Do suporte ao <span class="roxo">código</span></h2>
     <p class="lead rv">Quase dez anos de infraestrutura e atendimento antes de escrever o primeiro módulo. Hoje desenvolvo os sistemas que antes eu só atendia.</p>
-    <div class="painel rv">
-      <div class="linha cab"><span class="mono">Período</span><span class="mono">Lugar</span><span class="mono">Função</span><span class="mono">Situação</span></div>
-      <div class="linha"><span class="t">2025 — hoje</span><b>Sollus Tecnologia</b><span>Desenvolvimento de software e IA: Sollus Connect e aplicativo Sollus Access, em transição interna a partir do suporte</span><span class="sit at">em curso</span></div>
-      <div class="linha"><span class="t">08/2026 — 08/2028</span><b>UniCarioca</b><span>Análise e Desenvolvimento de Sistemas</span><span class="sit at">cursando</span></div>
-      <div class="linha"><span class="t">05/2021 — 2025</span><b>Sollus Tecnologia</b><span>Técnico de Apoio ao Usuário: service desk, sistemas de ponto e acesso, equipamentos Control iD e Henry, produção de crachás e cartões RFID</span><span class="sit ">concluído</span></div>
-      <div class="linha"><span class="t">11/2020 — 04/2021</span><b>Privilégio Imóveis</b><span>Técnico de Informática: rede, computadores e impressoras, câmeras de CFTV, cabeamento e suporte aos usuários</span><span class="sit ">concluído</span></div>
-      <div class="linha"><span class="t">12/2018 — 05/2020</span><b>Pontual Telecomunicações</b><span>Auxiliar de TI: rede, discagem automática, VoIP, proxy e apoio ao contador com softwares do governo</span><span class="sit ">concluído</span></div>
-      <div class="linha"><span class="t">05/2016 — 11/2018</span><b>TecnoComputer</b><span>Técnico de Informática: rede, manutenção, CFTV, cabeamento e suporte aos usuários</span><span class="sit ">concluído</span></div>
-      <div class="linha"><span class="t">07/2015 — 01/2016</span><b>Pontual Telecomunicações</b><span>Auxiliar de TI: rede, manutenção de computadores e impressoras, VoIP e proxy</span><span class="sit ">concluído</span></div>
+    <div class="tempo">
+      <div class="ano" id="ano"><span>2026</span><small>role para voltar no tempo</small></div>
+      <div class="fio" id="fio"><i></i>
+        <div class="marco" data-ano="2026"><span class="t">08/2026 — 08/2028</span><span class="sit">cursando</span><h3>UniCarioca</h3><span class="f">Análise e Desenvolvimento de Sistemas</span><p>Graduação em andamento, em paralelo ao trabalho.</p></div>
+        <div class="marco" data-ano="2025"><span class="t">2025 — hoje</span><span class="sit">em curso</span><h3>Sollus Tecnologia</h3><span class="f">Desenvolvimento de Software e IA</span><p>Transição interna a partir do suporte. Sollus Connect em Python e Flask, aplicativo Sollus Access em React Native, reconhecimento facial com OpenCV e publicação nas lojas com EAS.</p></div>
+        <div class="marco" data-ano="2021"><span class="t">05/2021 — 2025</span><h3>Sollus Tecnologia</h3><span class="f">Técnico de Apoio ao Usuário</span><p>Service desk, sistemas de ponto e acesso, equipamentos Control iD e Henry, produção de crachás e cartões RFID e artes para o marketing.</p></div>
+        <div class="marco" data-ano="2020"><span class="t">11/2020 — 04/2021</span><h3>Privilégio Imóveis</h3><span class="f">Técnico de Informática</span><p>Rede, computadores e impressoras, câmeras de CFTV, cabeamento e suporte presencial e remoto.</p></div>
+        <div class="marco" data-ano="2018"><span class="t">12/2018 — 05/2020</span><h3>Pontual Telecomunicações</h3><span class="f">Auxiliar de TI</span><p>Rede, discagem automática, VoIP, proxy e apoio ao contador com softwares do governo.</p></div>
+        <div class="marco" data-ano="2016"><span class="t">05/2016 — 11/2018</span><h3>TecnoComputer</h3><span class="f">Técnico de Informática</span><p>Rede, manutenção, CFTV, cabeamento e suporte aos usuários.</p></div>
+        <div class="marco" data-ano="2015"><span class="t">07/2015 — 01/2016</span><h3>Pontual Telecomunicações</h3><span class="f">Auxiliar de TI</span><p>Primeiro emprego na área: rede, manutenção de computadores e impressoras, VoIP e proxy.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -272,77 +378,100 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <p class="mono kicker rv">05 — Projetos</p>
     <h2 class="rv">Coisas que eu <span class="roxo">construí</span></h2>
+    <div class="pilha">
 
-    <article class="pj rv">
-      <div class="num">01</div>
-      <div>
-        <span class="mono">Flask · MySQL</span>
-        <h3>Sollus Connect</h3>
-        <p>Portal interno que reúne propostas, CRM, marketing, chamados, contratos e financeiro em um só lugar.</p>
-        <p class="st">Python · Flask · SQLAlchemy · MySQL · pytest · Gunicorn · Linux</p>
-        <a class="lk" href="https://github.com/victoroviana/sollus-connect" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      </div>
-      <ul>
-        <li>17 módulos com permissões por perfil e trilha de auditoria.</li>
-        <li>Propostas e relatórios em PDF e Word com WeasyPrint e docxtpl.</li>
-        <li>431 testes automatizados rodando em SQLite.</li>
-        <li>Versão pública com dados fictícios, por causa da LGPD.</li>
-      </ul>
-    </article>
+      <article class="pj">
+        <div>
+          <span class="num">01 · Flask · MySQL</span>
+          <h3>Sollus Connect</h3>
+          <p>Portal interno que reúne propostas, CRM, marketing, chamados, contratos e financeiro em um só lugar.</p>
+          <ul>
+            <li>17 módulos com permissões por perfil e trilha de auditoria.</li>
+            <li>Propostas e relatórios em PDF e Word com WeasyPrint e docxtpl.</li>
+            <li>431 testes automatizados com pytest.</li>
+          </ul>
+          <p class="st">Python · Flask · SQLAlchemy · MySQL · pytest · Gunicorn · Linux</p>
+          <a class="lk" href="https://github.com/victoroviana/sollus-connect" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+        </div>
+        <div class="demo prop" id="demo1" aria-hidden="true">
+          <span class="rot">ILUSTRAÇÃO · VALORES FICTÍCIOS</span>
+          <div class="it"><span>Relógio de ponto facial</span><span>R$ 2.490,00</span></div>
+          <div class="it"><span>Catraca com leitor</span><span>R$ 6.800,00</span></div>
+          <div class="it"><span>Sistema de acesso · mensal</span><span>R$ 189,00</span></div>
+          <div class="it"><span>Instalação e treinamento</span><span>R$ 750,00</span></div>
+          <div class="tot"><span>Total</span><span id="tot">R$ 10.229,00</span></div>
+          <div class="pdf"><span>proposta.pdf</span><i id="barra"></i><span class="ok" id="okpdf">✓ gerado</span></div>
+        </div>
+      </article>
 
-    <article class="pj rv">
-      <div class="num">02</div>
-      <div>
-        <span class="mono">React Native · Expo</span>
-        <h3>Sollus Access - Escola</h3>
-        <p>Aplicativo que mostra aos responsáveis as entradas, as saídas, a agenda e os avisos do aluno.</p>
-        <p class="st">React Native · Expo · Supabase · Notificações push</p>
-        <a class="lk" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      </div>
-      <ul>
-        <li>Login por código da escola, com digital ou rosto.</li>
-        <li>Aviso no celular quando o aluno passa na catraca.</li>
-        <li>Liberação de saída para outra pessoa, com QR.</li>
-        <li>Publicação nas lojas com EAS Build e Submit.</li>
-      </ul>
-    </article>
+      <article class="pj">
+        <div>
+          <span class="num">02 · React Native · Expo</span>
+          <h3>Sollus Access - Escola</h3>
+          <p>Aplicativo que mostra aos responsáveis as entradas, as saídas, a agenda e os avisos do aluno.</p>
+          <ul>
+            <li>Login por código da escola, com digital ou rosto.</li>
+            <li>Aviso no celular quando o aluno passa na catraca.</li>
+            <li>Publicação nas lojas com EAS Build e Submit.</li>
+          </ul>
+          <p class="st">React Native · Expo · Supabase · Notificações push</p>
+          <a class="lk" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <span class="rot">ILUSTRAÇÃO · DADOS DE EXEMPLO</span>
+          <div class="cel" id="demo2"></div>
+        </div>
+      </article>
 
-    <article class="pj rv">
-      <div class="num">03</div>
-      <div>
-        <span class="mono">Atendimento</span>
-        <h3>Chat</h3>
-        <p>Módulo de atendimento por mensagens ligado ao portal, para a equipe responder clientes sem sair do Sollus Connect.</p>
-                <span class="lk off">Código privado</span>
-      </div>
-      <ul>
-        <li>Em produção desde novembro de 2026.</li>
-        <li>Código em repositório separado do portal.</li>
-      </ul>
-    </article>
+      <article class="pj">
+        <div>
+          <span class="num">03 · Atendimento</span>
+          <h3>Chat</h3>
+          <p>Módulo de atendimento por mensagens ligado ao portal, para a equipe responder clientes sem sair do Sollus Connect.</p>
+          <ul>
+            <li>Em produção desde novembro de 2026.</li>
+            <li>Código em repositório separado do portal.</li>
+          </ul>
+          <span class="lk off">Código privado</span>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <span class="rot">ILUSTRAÇÃO · CONVERSA FICTÍCIA</span>
+          <div class="chat" id="demo3"></div>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
 <section class="ch" id="ferramentas">
-  <div class="wrap">
-    <p class="mono kicker rv">06 — Ferramentas</p>
-    <h2 class="rv">Com o que eu trabalho</h2>
-    <div class="ferr">
-      <div class="rv"><h4>Backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">pytest</span><span class="chip">WeasyPrint</span><span class="chip">OpenCV</span></div></div>
-      <div class="rv"><h4>Web e mobile</h4><div class="chips"><span class="chip">HTML e CSS</span><span class="chip">JavaScript</span><span class="chip">Jinja</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">EAS Build</span><span class="chip">Supabase</span></div></div>
-      <div class="rv"><h4>Servidor e IA</h4><div class="chips"><span class="chip">Linux</span><span class="chip">Nginx</span><span class="chip">Gunicorn</span><span class="chip">systemd</span><span class="chip">Git</span><span class="chip">Claude</span><span class="chip">LLaMA local</span></div></div>
+  <div class="wrap orb-g">
+    <div>
+      <p class="mono kicker rv">06 — Ferramentas</p>
+      <h2 class="rv">Tudo gira em torno de <span class="roxo">entregar</span></h2>
+      <p class="lead rv">Três órbitas, uma para cada camada do trabalho. Passe o mouse para parar o giro.</p>
+      <ul class="leg rv" id="leg">
+        <li data-a="0"><b>Telas e mobile</b><span>o que a pessoa vê e toca</span></li>
+        <li data-a="1"><b>Backend e dados</b><span>regras, banco e documentos</span></li>
+        <li data-a="2"><b>Servidor e IA</b><span>publicação, operação e apoio de IA</span></li>
+      </ul>
+    </div>
+    <div class="orbita" id="orbita" aria-label="Ferramentas por camada">
+      <div class="nucleo">Full<br>stack</div>
     </div>
   </div>
 </section>
 
 <section class="ch fim" id="contato">
   <div class="wrap">
-    <p class="mono kicker rv">07 — Contato</p>
-    <h2 class="rv">Vamos <span class="roxo">conversar?</span></h2>
+    <p class="mono kicker rv" style="justify-content:center">07 — Contato</p>
+    <h2 id="fimT" aria-label="Vamos conversar?">Vamos <span class="roxo">conversar?</span></h2>
     <div class="acoes rv">
-      <a class="btn pri" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="mailto:oliveira96victor@gmail.com">oliveira96victor@gmail.com</a>
+      <a class="btn pri mag" href="mailto:oliveira96victor@gmail.com">oliveira96victor@gmail.com</a>
+      <a class="btn mag" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn mag" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn mag" href="cv/Victor-Viana-Curriculo.pdf" download>Currículo (PT) ↓</a>
+      <a class="btn mag" href="cv/Victor-Viana-Resume-EN.pdf" download>Resume (EN) ↓</a>
     </div>
   </div>
 </section>
@@ -355,71 +484,86 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-// barra
-const bar=document.getElementById('bar');
-addEventListener('scroll',()=>bar.classList.toggle('on',scrollY>20),{passive:true});
-
-// revelar ao rolar + contadores
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const semMov=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function contar(el){
-  const fim=+el.dataset.n; if(semMov){el.textContent=fim;return}
-  const t0=performance.now();
-  (function passo(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(fim*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)})(t0);
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('in');
-  const n=e.target.querySelector('[data-n]'); if(n)contar(n);
-  io.unobserve(e.target);
-}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const fino=matchMedia('(pointer:fine)').matches;
+const temG=!!(window.gsap&&window.ScrollTrigger)&&!semMov;
+if(!temG)document.documentElement.classList.add('semgsap');
 
-// case: o caminho de um cliente
-const etapas=[
-  {k:'CRM',t:'O contato vira um lead.',p:'O lead entra pelo site ou pelo cadastro da equipe comercial e cai no funil, com responsável, origem e histórico de cada conversa.',
-   c:'<i># lead no funil</i>\n{\n  "empresa": "Empresa Exemplo Ltda",\n  "origem": "formulário do site",\n  "etapa": "primeiro contato",\n  "responsavel": "comercial"\n}',m:['crm','marketing','clientes']},
-  {k:'Proposta',t:'O lead recebe uma proposta.',p:'O vendedor escolhe equipamentos, sistemas e serviços da tabela de preços. O portal calcula os valores e gera o documento pronto para enviar.',
-   c:'<i># proposta gerada</i>\nitens      = equipamentos + sistemas + serviços\ndocumento  = modelo + dados do cliente\nsaida      = proposta.pdf',m:['propostas','clientes']},
-  {k:'Contrato',t:'A proposta aceita vira contrato.',p:'O contrato nasce com os dados da proposta, segue um modelo de texto e fica acompanhado até a assinatura, com lembretes por e-mail.',
-   c:'<i># ciclo do contrato</i>\nrascunho → enviado → assinado\n              ↑\n      lembrete por e-mail',m:['contratos','notificacoes']},
-  {k:'Chamado',t:'O cliente passa a ser atendido.',p:'Instalações e pedidos de suporte viram chamados com responsável, prazo e histórico. A equipe vê o que está atrasado e o cliente é avisado a cada passo.',
-   c:'<i># chamado</i>\naberto → em atendimento → resolvido\nprazo: acompanhado todos os dias\naviso: equipe e cliente',m:['chamados','sollus_tickets','suporte','formularios_instalacao','chat']},
-  {k:'Financeiro',t:'E tudo fecha no financeiro.',p:'O que foi vendido e contratado aparece no financeiro, e cada ação fica registrada na trilha de auditoria.',
-   c:'<i># quem fez o quê</i>\nusuário · ação · registro · data\ntudo guardado na auditoria',m:['financeiro','audit','notas']}
-];
-const modulos=['propostas','crm','marketing','clientes','contratos','chamados','sollus_tickets','suporte','chat','financeiro','formularios_instalacao','notas','notificacoes','ausencias','atualizacoes','cracha','audit'];
-const elP=document.getElementById('passos'),elPalco=document.getElementById('palco'),elM=document.getElementById('mods');
-elM.innerHTML=modulos.map(m=>`<span class="chip" data-m="${m}">${m}</span>`).join('');
-elP.innerHTML=etapas.map((e,i)=>`<button role="tab" data-i="${i}"><span>0${i+1}</span><b>${e.k}</b></button>`).join('');
-let atual=0,giro;
-function mostrar(i){
-  atual=i;const e=etapas[i];
-  elP.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
-  elPalco.innerHTML=`<div class="fade"><span class="mono">Etapa 0${i+1} de 0${etapas.length} · ${e.k}</span><h3>${e.t}</h3><p>${e.p}</p><pre>${e.c}</pre><div class="trilho"><i style="width:${(i+1)/etapas.length*100}%"></i></div></div>`;
-  elM.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',e.m.includes(c.dataset.m)));
-}
-elP.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;clearInterval(giro);mostrar(+b.dataset.i)});
-mostrar(0);
-if(!semMov){
-  new IntersectionObserver(es=>{
-    clearInterval(giro);
-    if(es[0].isIntersecting)giro=setInterval(()=>mostrar((atual+1)%etapas.length),5000);
-  },{threshold:.4}).observe(elPalco);
+/* letras */
+function letras(el){
+  const anda=n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(' ');return}
+        const w=document.createElement('span');w.className='pl';[...p].forEach(c=>{const s=document.createElement('span');s.className='lt';s.textContent=c;w.append(s)});f.append(w)});n.replaceWith(f)}
+    else [...n.childNodes].forEach(anda)};
+  [...el.childNodes].forEach(anda);return $$('.lt',el)}
+$$('h1 .ln').forEach(letras);
+const ltFim=letras($('#fimT'));
+
+/* texto do sobre em palavras */
+(function(){const el=$('#sobreT'),partes=el.textContent.split('|');el.textContent='';
+  partes.forEach((p,i)=>p.trim().split(/\s+/).forEach(w=>{if(!w)return;const s=document.createElement('span');s.className='w'+(i===1?' r':'');s.textContent=w;el.append(s)}))})();
+
+/* faixa */
+(function(){const t=['Python','Flask','MySQL','React Native','Expo','JavaScript','pytest','Linux','OpenCV','WeasyPrint','Supabase','IA no dia a dia'];
+  const h=t.map(x=>x+'<b>✦</b>').join('');$('#faixa').innerHTML=h+h})();
+
+/* orbitas */
+const aneis=[
+  {r:21,d:'46s',t:['HTML e CSS','JavaScript','Jinja','React Native','Expo']},
+  {r:33,d:'70s',rev:1,t:['Python','Flask','SQLAlchemy','MySQL','PostgreSQL','pytest','WeasyPrint','OpenCV']},
+  {r:45,d:'96s',t:['Linux','Nginx','Gunicorn','Git','EAS Build','Supabase','Claude','LLaMA local']}];
+aneis.forEach((a,i)=>{const d=document.createElement('div');d.className='anel'+(a.rev?' rev':'');d.dataset.a=i;d.style.setProperty('--r',a.r);d.style.setProperty('--d',a.d);
+  d.innerHTML=a.t.map((x,j)=>`<b style="--a:${Math.round(360/a.t.length*j+i*25)}deg"><span>${x}</span></b>`).join('');$('#orbita').append(d)});
+function acende(i){$$('.anel').forEach(a=>a.classList.toggle('on',a.dataset.a==i));$$('#leg li').forEach(l=>l.classList.toggle('on',l.dataset.a==i))}
+$$('#leg li').forEach(l=>{l.addEventListener('pointerenter',()=>acende(l.dataset.a));l.addEventListener('click',()=>acende(l.dataset.a))});
+$$('.anel span').forEach(s=>s.addEventListener('pointerenter',()=>acende(s.closest('.anel').dataset.a)));
+if(!semMov){let k=0;setInterval(()=>{if(!$('#orbita').matches(':hover')&&!$('#leg').matches(':hover'))acende(k++%3)},2600)}else acende(1);
+
+/* barra, progresso, brilho, botões magnéticos */
+const bar=$('#bar'),prog=$('#prog');
+addEventListener('scroll',()=>{bar.classList.toggle('on',scrollY>20);
+  prog.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+if(fino&&!semMov){const luz=$('#luz');
+  addEventListener('pointermove',e=>{luz.style.opacity=1;luz.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+  $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transition='transform .4s cubic-bezier(.2,1.6,.4,1),background .2s,border-color .2s';b.style.transform='';setTimeout(()=>b.style.transition='',400)})});
+  /* letras do contato reagem ao mouse */
+  const h=$('#fimT');
+  h.addEventListener('pointermove',e=>ltFim.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2),f=Math.max(0,1-d/220);
+    l.style.transition='';l.style.transform=`translateY(${-34*f}px) rotate(${(e.clientX<r.left?1:-1)*10*f}deg)`;l.style.color=f>.45?'var(--lilas)':''}));
+  h.addEventListener('pointerleave',()=>ltFim.forEach(l=>{l.style.transition='transform .6s cubic-bezier(.2,1.6,.4,1)';l.style.transform='';l.style.color=''}));
 }
 
-// fundo do topo: rede de pontos
+/* frase que se digita no topo */
+(function(){const el=$('#digita'),fr=['do banco de dados à tela','do servidor à loja de aplicativos','backend, frontend e mobile','do suporte ao código'];
+  if(semMov)return;let i=0,n=fr[0].length,ap=true;
+  function passo(){
+    if(ap){n--;if(n<=0){ap=false;i=(i+1)%fr.length}}
+    else{n++;if(n>=fr[i].length){ap=true;el.textContent=fr[i];return setTimeout(passo,2200)}}
+    el.textContent=fr[i].slice(0,Math.max(n,0));setTimeout(passo,ap?28:55)}
+  setTimeout(passo,2600);
+})();
+
+/* fundo do topo: rede de pontos */
 (function(){
-  const c=document.getElementById('rede'),x=c.getContext('2d');let w,h,pts=[],mx=-999,my=-999,vis=true;
-  function tam(){const r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+  const c=$('#rede'),x=c.getContext('2d');let w,h,pts=[],mx=-999,my=-999,vis=true;
+  function tam(){const r=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
     const n=Math.min(90,Math.round(w*h/16000));pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
   function des(){
     x.clearRect(0,0,w,h);
-    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120&&d>1){p.x+=dx/d*.8;p.y+=dy/d*.8}}
     for(let i=0;i<pts.length;i++){const a=pts[i];
       for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
         if(d<130){x.strokeStyle=`rgba(168,85,247,${(1-d/130)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-      const dm=Math.hypot(a.x-mx,a.y-my),perto=dm<160;
+      const perto=Math.hypot(a.x-mx,a.y-my)<160;
       x.fillStyle=perto?'#d8b4fe':'rgba(168,85,247,.8)';x.beginPath();x.arc(a.x,a.y,perto?2.6:1.5,0,7);x.fill()}
     if(vis&&!semMov)requestAnimationFrame(des);
   }
@@ -428,6 +572,122 @@ if(!semMov){
   new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;des()}else vis=v}).observe(c);
   tam();des();
 })();
+
+/* case: pontos que formam o ícone de cada etapa */
+const cena=(function(){
+  const N=340,c=$('#pontos'),x=c.getContext('2d');let w=0,h=0,prog=0,vis=false;const t0=performance.now();
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function linha(pts,n){const seg=[];let tot=0;for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(d);tot+=d}
+    const o=[];for(let k=0;k<n;k++){let s=k/Math.max(n-1,1)*tot,i=0;while(i<seg.length-1&&s>seg[i]){s-=seg[i];i++}const f=seg[i]?s/seg[i]:0;
+      o.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f])}return o}
+  const ret=(x0,y0,x1,y1,n)=>linha([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],n);
+  const completa=a=>{const b=a.slice();while(b.length<N)b.push(a[Math.floor(Math.random()*a.length)].map(v=>v+rnd(-.012,.012)));
+    for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,N)};
+  const formas=[
+    ()=>completa(Array.from({length:N},()=>{const a=rnd(0,6.28),r=Math.sqrt(Math.random())*.95;return[Math.cos(a)*r,Math.sin(a)*r*.8]})),
+    ()=>{const o=[];for(let i=0;i<N;i++){const y=rnd(-.8,.8),t=(y+.8)/1.6,hw=t<.55?.9-(t/.55)*.72:.18-((t-.55)/.45)*.08;o.push([rnd(-hw,hw),y])}return completa(o)},
+    ()=>{const o=ret(-.52,-.8,.52,.8,130);[-.52,-.34,-.16,.02,.2,.38].forEach((y,i)=>o.push(...linha([[-.34,y],[i===5?.05:.34,y]],i===5?20:34)));o.push(...ret(.12,.5,.36,.62,20));return completa(o)},
+    ()=>{const o=[];for(let i=0;i<150;i++){const a=i/150*6.283;o.push([Math.cos(a)*.78,Math.sin(a)*.78])}o.push(...linha([[-.36,.02],[-.1,.3],[.4,-.28]],150));
+      for(let i=0;i<40;i++){const a=i/40*6.283;o.push([Math.cos(a)*.9,Math.sin(a)*.9])}return completa(o)},
+    ()=>{const o=[];[[-.62,3],[0,2],[.62,1]].forEach(([cx,n])=>{o.push(...linha([[cx-.24,-.8],[cx+.24,-.8]],16));for(let k=0;k<n;k++){const y=-.62+k*.42;o.push(...ret(cx-.24,y,cx+.24,y+.3,36));o.push(...linha([[cx-.16,y+.1],[cx+.1,y+.1]],8))}});return completa(o)},
+    ()=>{const o=[];[.3,.5,.42,.78,1.1].forEach((al,i)=>{const cx=-.68+i*.34;for(let k=0;k<44;k++)o.push([rnd(cx-.11,cx+.11),.8-rnd(0,al*1.2)])});
+      o.push(...linha([[-.8,.8],[.8,.8]],40));o.push(...linha([[-.72,.2],[-.36,-.02],[-.02,.1],[.34,-.36],[.72,-.74]],70));return completa(o)}
+  ].map(f=>f());
+  const fase=Array.from({length:N},()=>rnd(0,6.28)),lil=Array.from({length:N},()=>Math.random()<.18);
+  function tam(){const r=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)}
+  function des(){
+    if(!vis)return;const t=(performance.now()-t0)/1000,p=Math.min(prog*5,4.9999),k=Math.floor(p);let f=Math.min(Math.max((p-k)/.55,0),1);f=f*f*(3-2*f);
+    const A=formas[k],B=formas[k+1],s=Math.min(w,h)*.47,cx=w/2,cy=h/2;x.clearRect(0,0,w,h);
+    for(let i=0;i<N;i++){const caos=Math.sin(f*Math.PI)*.16,px=A[i][0]+(B[i][0]-A[i][0])*f+Math.cos(fase[i]*3+t)*caos+Math.cos(t*.8+fase[i])*.008,
+        py=A[i][1]+(B[i][1]-A[i][1])*f+Math.sin(fase[i]*5+t)*caos+Math.sin(t+fase[i])*.008;
+      x.fillStyle=lil[i]?'rgba(216,180,254,.95)':'rgba(168,85,247,.85)';x.beginPath();x.arc(cx+px*s,cy+py*s,lil[i]?2.2:1.7,0,7);x.fill()}
+    requestAnimationFrame(des)}
+  return{tam,set(v){prog=v},liga(v){if(v&&!vis){vis=true;tam();des()}else if(!v)vis=false}};
+})();
+
+/* demonstrações dos projetos */
+function demos(){
+  const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const its=$$('#demo1 .it'),val=[2490,6800,189,750],o={v:0},b={p:0},tot=$('#tot'),barra=$('#barra'),ok=$('#okpdf');
+  const t1=gsap.timeline({repeat:-1,repeatDelay:1.6,paused:true});
+  t1.set(its,{opacity:0,x:-16}).set(ok,{opacity:0}).set(o,{v:0}).set(b,{p:0}).call(()=>{tot.textContent=brl(0);barra.style.setProperty('--p',0)});
+  let soma=0;its.forEach((it,i)=>{soma+=val[i];t1.to(it,{opacity:1,x:0,duration:.35}).to(o,{v:soma,duration:.5,onUpdate:()=>tot.textContent=brl(o.v)},'<')});
+  t1.to(b,{p:1,duration:1.1,ease:'power1.inOut',onUpdate:()=>barra.style.setProperty('--p',b.p)},'+=.2').to(ok,{opacity:1,duration:.3});
+
+  const cel=$('#demo2'),nt=[['07:20','Aluna Exemplo entrou pela Portaria Principal.'],['09:02','Aviso da escola: Feira de Ciências no sábado.'],['11:30','Liberação de saída usada por Familiar Exemplo.'],['12:15','Aluna Exemplo saiu pela Portaria Principal.']];
+  cel.innerHTML=nt.map(n=>`<div class="ntf"><b>SOLLUS ACCESS · ${n[0]}</b>${n[1]}</div>`).join('');
+  const t2=gsap.timeline({repeat:-1,repeatDelay:.6,paused:true});
+  t2.set('#demo2 .ntf',{opacity:0,y:-26,scale:.92}).to('#demo2 .ntf',{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(1.6)',stagger:.9}).to('#demo2 .ntf',{opacity:0,duration:.4},'+=1.8');
+
+  const chat=$('#demo3'),msg=[['','Bom dia! O relógio de ponto parou de sincronizar.'],['eu','Bom dia! Já abri um chamado e estou verificando.'],['eu','Pronto, voltou a sincronizar. Pode conferir?'],['','Funcionou, obrigado!']];
+  chat.innerHTML=msg.map(m=>`<div class="bal ${m[0]}">${m[1]}</div>`).join('')+'<div class="bal dig"><i></i><i></i><i></i></div>';
+  const bs=$$('#demo3 .bal:not(.dig)'),dig=$('#demo3 .dig');
+  const t3=gsap.timeline({repeat:-1,repeatDelay:2.2,paused:true});
+  t3.set(bs,{display:'none',opacity:0,y:12}).set(dig,{display:'none'});
+  bs.forEach((bl,i)=>{t3.set(dig,{display:'inline-flex',alignSelf:msg[i][0]?'flex-end':'flex-start'},'+=.5').set(dig,{display:'none'},'+=.9').set(bl,{display:'block'}).to(bl,{opacity:1,y:0,duration:.3})});
+  [[t1,'#demo1'],[t2,'#demo2'],[t3,'#demo3']].forEach(([t,s])=>ScrollTrigger.create({trigger:s,start:'top 85%',end:'bottom 10%',onToggle:e=>e.isActive?t.play():t.pause()}));
+}
+
+/* animações de rolagem */
+if(temG){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){const lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const al=$(a.getAttribute('href'));if(al){e.preventDefault();lenis.scrollTo(al,{offset:a.getAttribute('href')==='#case'?2:-40})}}))}
+
+  // topo: letras sobem uma a uma; ao rolar, o nome se afasta
+  gsap.from('h1 .lt',{yPercent:120,rotate:10,duration:1,ease:'power4.out',stagger:.05,delay:.15});
+  gsap.from('.vivo,.hero-b p,.hero-b .btn',{opacity:0,y:24,duration:.8,stagger:.07,delay:.7,ease:'power2.out',clearProps:'transform'});
+  gsap.to('h1',{yPercent:-18,scale:.94,opacity:.25,transformOrigin:'0 100%',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#rede',{yPercent:20,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // entradas simples
+  $$('.rv').forEach(el=>gsap.from(el,{opacity:0,y:40,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+  // sobre: palavras acendem conforme a rolagem
+  gsap.fromTo('#sobreT .w',{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#sobreT',start:'top 82%',end:'bottom 45%',scrub:true}});
+  $$('.nums .n').forEach(n=>{const o={v:0},fim=+n.dataset.n;n.textContent=0;
+    gsap.to(o,{v:fim,duration:1.6,ease:'power3.out',onUpdate:()=>n.textContent=Math.round(o.v),scrollTrigger:{trigger:n,start:'top 88%'}})});
+
+  // case: cena presa, etapas trocam com a rolagem
+  const ets=$$('#etapas .et'),tr=$$('#trilho span');let at=0;
+  ScrollTrigger.create({trigger:'.cena',start:'top top',end:'+=380%',pin:true,scrub:true,
+    onUpdate:s=>{cena.set(s.progress);const k=Math.min(4,Math.floor(s.progress*5));
+      if(k!==at){at=k;ets.forEach((e,i)=>e.classList.toggle('on',i===k))}
+      tr.forEach((e,i)=>e.classList.toggle('on',i<=k))}});
+  ScrollTrigger.create({trigger:'#case',start:'top bottom',end:'bottom top',onToggle:s=>cena.liga(s.isActive)});
+  addEventListener('resize',cena.tam);
+
+  // access: telas abrem em leque
+  const imgs=$$('#leque img'),meio=(imgs.length-1)/2,pequeno=innerWidth<900;
+  gsap.set(imgs,{rotate:i=>(i-meio)*2,x:0,y:i=>i*-4});
+  gsap.to(imgs,{rotate:i=>(i-meio)*(pequeno?9:11),x:i=>(i-meio)*(pequeno?62:118),y:i=>Math.abs(i-meio)*26,ease:'none',
+    scrollTrigger:{trigger:'#leque',start:'top 85%',end:'center 45%',scrub:1}});
+  gsap.timeline({repeat:-1,repeatDelay:2.4,scrollTrigger:{trigger:'#leque',start:'top 60%',toggleActions:'play pause resume pause'}})
+    .fromTo('#push',{opacity:0,y:-40,xPercent:-50,x:0},{opacity:1,y:0,duration:.6,ease:'back.out(1.7)'}).to('#push',{opacity:0,y:-20,duration:.4},'+=2.6');
+  if(fino)imgs.forEach(im=>{im.addEventListener('pointerenter',()=>gsap.to(im,{scale:1.08,zIndex:4,duration:.3}));im.addEventListener('pointerleave',()=>gsap.to(im,{scale:1,zIndex:1,duration:.3}))});
+
+  // trajetória: o fio se desenha e o ano acompanha
+  gsap.to('#fio i',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#fio',start:'top 65%',end:'bottom 65%',scrub:true}});
+  const ano=$('#ano span');
+  $$('.marco').forEach(m=>{
+    gsap.from(m,{opacity:0,x:50,duration:.7,ease:'power3.out',scrollTrigger:{trigger:m,start:'top 82%'}});
+    const poeAno=()=>{if(ano.textContent!==m.dataset.ano){ano.textContent=m.dataset.ano;gsap.fromTo(ano,{yPercent:40,opacity:0},{yPercent:0,opacity:1,duration:.35})}};
+    ScrollTrigger.create({trigger:m,start:'top 65%',end:'bottom 65%',onEnter:()=>{m.classList.add('on');poeAno()},onEnterBack:poeAno,onLeaveBack:()=>m.classList.remove('on')})});
+
+  // projetos: cartões empilham e o de trás encolhe
+  const pjs=$$('.pj');
+  if(innerWidth>=900)pjs.forEach((p,i)=>{if(i<pjs.length-1)gsap.to(p,{scale:.93,filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:pjs[i+1],start:'top 68%',end:'top 16%',scrub:true}})});
+  pjs.forEach(p=>gsap.from(p.children,{opacity:0,y:50,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 80%'}}));
+  demos();
+
+  // ferramentas e contato
+  gsap.from('#orbita',{scale:.6,rotate:-40,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#orbita',start:'top 85%'}});
+  gsap.from(ltFim,{yPercent:110,opacity:0,rotate:8,duration:.8,ease:'back.out(1.6)',stagger:.035,clearProps:'all',scrollTrigger:{trigger:'#fimT',start:'top 85%'}});
+
+  // menu marca a seção atual
+  $$('.bar nav a').forEach(a=>{const s=$(a.getAttribute('href'));if(s)ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:t=>a.classList.toggle('at',t.isActive)})});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
 </script>
 </body>
 </html>
