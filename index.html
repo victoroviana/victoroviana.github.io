@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Viana · Sistemas que a empresa usa todo dia</title>
+<meta name="description" content="Portfólio de Victor Viana, desenvolvedor Python. Sollus Connect, Sollus Access e outros projetos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070c; --bg2:#0f0d16; --card:#14111d; --line:#272233;
+  --txt:#ece9f5; --mut:#9a93ad; --roxo:#a855f7; --roxo2:#7c3aed; --lilas:#d8b4fe;
+  --disp:"Unbounded",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--roxo);color:#fff}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.roxo{color:var(--roxo)}
+
+/* barra */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(8,7,12,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.on{border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--roxo),var(--roxo2));display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:.8rem;color:#fff}
+.bar nav{display:flex;gap:26px}
+.bar nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:color .2s}
+.bar nav a:hover{color:var(--lilas)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:var(--roxo)}
+.btn.pri{background:var(--roxo);border-color:var(--roxo);color:#0b0710;font-weight:500}
+.btn.pri:hover{background:var(--lilas)}
+.btn.claro{background:var(--txt);color:#0b0710;border-color:var(--txt)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:120px 0 64px}
+#rede{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.vivo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:var(--roxo);box-shadow:0 0 0 0 rgba(168,85,247,.7);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(168,85,247,0)}100%{box-shadow:0 0 0 0 rgba(168,85,247,0)}}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(3.2rem,13vw,10.5rem);line-height:.92;letter-spacing:-.04em}
+h1 span{display:block}
+h1 .v2{background:linear-gradient(90deg,var(--lilas),var(--roxo) 55%,var(--roxo2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-b{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:36px;flex-wrap:wrap}
+.hero-b p{max-width:520px;font-size:1.08rem;color:#cfc9de}
+.hero-b p em{font-style:italic;color:var(--roxo)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap}
+
+/* capitulos */
+section.ch{padding:120px 0;border-top:1px solid var(--line)}
+.kicker{margin-bottom:28px}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:22px}
+.lead{max-width:640px;color:#cfc9de;font-size:1.05rem}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* sobre */
+.sobre-t{font-family:var(--disp);font-weight:500;font-size:clamp(1.3rem,2.8vw,2.2rem);line-height:1.25;letter-spacing:-.02em;max-width:900px}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:56px 0}
+.fatos div{background:var(--bg2);padding:22px}
+.fatos b{display:block;margin-top:8px;font-weight:500;font-size:1rem}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nums .n{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;color:var(--roxo)}
+.nums p{color:var(--mut);margin-top:8px;max-width:240px}
+.falta{display:inline-block;border:1px dashed var(--roxo);color:var(--lilas);border-radius:6px;padding:1px 8px;font-family:var(--mono);font-size:.78rem;letter-spacing:0;text-transform:none}
+
+/* case */
+.case{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-top:56px}
+.passos{display:flex;flex-direction:column;gap:6px}
+.passos button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid transparent;color:var(--mut);transition:.25s}
+.passos button span{font-family:var(--mono);font-size:.72rem}
+.passos button b{font-weight:500}
+.passos button.on{background:var(--card);border-color:var(--roxo);color:var(--txt)}
+.passos button.on span{color:var(--roxo)}
+.palco{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;min-height:360px;position:relative;overflow:hidden}
+.palco::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(168,85,247,.28),transparent 65%)}
+.palco h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.15;margin:12px 0 14px;position:relative}
+.palco p{color:#cfc9de;max-width:560px;position:relative}
+.palco pre{position:relative;margin-top:24px;background:#0a0810;border:1px solid var(--line);border-radius:12px;padding:18px;font-family:var(--mono);font-size:.8rem;color:var(--lilas);overflow:auto;line-height:1.7}
+.palco pre i{color:var(--mut);font-style:normal}
+.trilho{height:3px;background:var(--line);border-radius:3px;margin-top:28px;position:relative}
+.trilho i{position:absolute;inset:0 auto 0 0;background:var(--roxo);border-radius:3px;transition:width .5s}
+.fade{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.chip{font-family:var(--mono);font-size:.74rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);transition:.2s}
+.chip:hover,.chip.on{border-color:var(--roxo);color:var(--lilas);background:rgba(168,85,247,.08)}
+
+/* access */
+.access{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.telas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.telas img{width:100%;border-radius:14px;border:1px solid var(--line);transition:transform .35s}
+.telas img:nth-child(even){transform:translateY(26px)}
+.telas img:hover{transform:translateY(-6px) scale(1.03)}
+.lista{list-style:none;margin:22px 0 28px}
+.lista li{padding:12px 0;border-bottom:1px solid var(--line);color:#cfc9de;display:flex;gap:12px}
+.lista li::before{content:"→";color:var(--roxo);font-family:var(--mono)}
+
+/* trajetoria */
+.painel{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
+.linha{display:grid;grid-template-columns:170px 1fr 2fr 120px;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:center;transition:background .2s}
+.linha:last-child{border:0}
+.linha:not(.cab):hover{background:var(--card)}
+.linha.cab{background:var(--bg2)}
+.linha .t{font-family:var(--mono);font-size:.82rem;color:var(--lilas)}
+.sit{font-family:var(--mono);font-size:.7rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);justify-self:start;color:var(--mut)}
+.sit.at{border-color:var(--roxo);color:var(--roxo)}
+
+/* projetos */
+.pj{display:grid;grid-template-columns:80px 1fr 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line)}
+.pj:last-child{border:0}
+.pj .num{font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--line);transition:color .3s}
+.pj:hover .num{color:var(--roxo)}
+.pj h3{font-family:var(--disp);font-weight:700;font-size:1.6rem;margin:8px 0 12px;letter-spacing:-.02em}
+.pj p{color:#cfc9de}
+.pj ul{list-style:none;color:var(--mut)}
+.pj ul li{padding:8px 0 8px 18px;position:relative}
+.pj ul li::before{content:"";position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:var(--roxo)}
+.pj .st{margin:14px 0 18px;color:var(--mut);font-family:var(--mono);font-size:.76rem}
+.lk{font-family:var(--mono);font-size:.8rem;color:var(--roxo);border-bottom:1px solid currentColor;padding-bottom:2px}
+.lk.off{color:var(--mut);border:0}
+
+/* ferramentas */
+.ferr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ferr div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.ferr h4{font-family:var(--disp);font-weight:500;font-size:1rem;margin-bottom:14px}
+.ferr .chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* contato */
+.fim{text-align:center;padding:140px 0}
+.fim h2{font-size:clamp(2.4rem,8vw,6.5rem)}
+.fim .acoes{justify-content:center;margin-top:36px}
+footer{border-top:1px solid var(--line);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .bar nav{display:none}
+  section.ch{padding:80px 0}
+  .fatos{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr;gap:20px}
+  .passos{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .passos button{flex:0 0 auto;padding:10px 14px}
+  .palco{padding:24px}
+  .access{grid-template-columns:1fr}
+  .linha{grid-template-columns:1fr 1fr;gap:6px 16px}
+  .linha.cab{display:none}
+  .pj{grid-template-columns:1fr;gap:14px}
+  .ferr{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Início">VV</a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#case">Case Connect</a>
+      <a href="#access">App</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#projetos">Projetos</a>
+    </nav>
+    <a class="btn claro" href="#contato">Fale comigo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <canvas id="rede" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="vivo"><i></i><span class="mono">Em produção · 17 módulos · 431 testes automatizados</span></div>
+    <h1><span>Victor</span><span class="v2">Viana</span></h1>
+    <div class="hero-b">
+      <p>Desenvolvo em Python os sistemas que uma empresa <em>usa todo dia</em>. Do lead à proposta, do contrato ao chamado, tudo no mesmo portal.</p>
+      <div class="acoes">
+        <a class="btn pri" href="#case">Ver o case Sollus Connect ↓</a>
+        <a class="btn" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="sobre">
+  <div class="wrap">
+    <p class="mono kicker rv">01 — Sobre mim</p>
+    <p class="sobre-t rv">Vim do suporte de TI e hoje desenvolvo em Python. Construo, de ponta a ponta, o portal interno e o aplicativo da empresa onde trabalho: <span class="roxo">banco, backend, telas, testes e publicação.</span></p>
+    <div class="fatos rv">
+      <div><span class="mono">Base</span><b>Rio de Janeiro, RJ</b></div>
+      <div><span class="mono">Formação</span><b>Análise e Desenvolvimento de Sistemas na UniCarioca</b></div>
+      <div><span class="mono">Agora</span><b>Sollus Tecnologia</b></div>
+      <div><span class="mono">Foco</span><b>Backend, mobile e IA</b></div>
+    </div>
+    <div class="nums">
+      <div class="rv"><div class="n" data-n="17">0</div><p>módulos no Sollus Connect, de CRM a financeiro</p></div>
+      <div class="rv"><div class="n" data-n="431">0</div><p>testes automatizados com pytest</p></div>
+      <div class="rv"><div class="n" data-n="359">0</div><p>commits no repositório interno do portal</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="case">
+  <div class="wrap">
+    <p class="mono kicker rv">02 — O caminho de um cliente</p>
+    <h2 class="rv">Um contato entra.<br><span class="roxo">Cinco módulos depois, vira rotina.</span></h2>
+    <p class="lead rv">O Sollus Connect acompanha o cliente desde o primeiro contato até o atendimento do dia a dia. Clique em cada etapa para seguir o caminho.</p>
+
+    <div class="case rv">
+      <div class="passos" id="passos" role="tablist"></div>
+      <div class="palco" id="palco" aria-live="polite"></div>
+    </div>
+
+    <div class="mods rv" id="mods" aria-label="Módulos do Sollus Connect"></div>
+  </div>
+</section>
+
+<section class="ch" id="access">
+  <div class="wrap access">
+    <div>
+      <p class="mono kicker rv">03 — Na loja</p>
+      <h2 class="rv">Sollus Access<br><span class="roxo">Escola</span></h2>
+      <p class="lead rv">Aplicativo para pais e responsáveis acompanharem o dia do aluno na escola. Publicado no Google Play.</p>
+      <ul class="lista rv">
+        <li>Entradas e saídas do aluno, com hora e local de passagem</li>
+        <li>Agenda de aulas e calendário escolar</li>
+        <li>Liberação de saída com QR que só vale no horário combinado</li>
+        <li>Avisos da escola e convites de eventos</li>
+      </ul>
+      <div class="acoes rv">
+        <a class="btn pri" href="https://play.google.com/store/apps/details?id=app.sollus.access&hl=pt_BR" target="_blank" rel="noopener">Ver no Google Play ↗</a>
+        <a class="btn" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </div>
+    <div class="telas rv">
+      <img src="img/access-1.jpg" alt="Tela de entradas e saídas" loading="lazy">
+      <img src="img/access-2.jpg" alt="Tela de agenda de aulas" loading="lazy">
+      <img src="img/access-4.jpg" alt="Tela de liberação de saída" loading="lazy">
+      <img src="img/access-6.jpg" alt="Tela de avisos da escola" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="trajetoria">
+  <div class="wrap">
+    <p class="mono kicker rv">04 — Trajetória</p>
+    <h2 class="rv">Do suporte ao <span class="roxo">código</span></h2>
+    <p class="lead rv">Quase dez anos de infraestrutura e atendimento antes de escrever o primeiro módulo. Hoje desenvolvo os sistemas que antes eu só atendia.</p>
+    <div class="painel rv">
+      <div class="linha cab"><span class="mono">Período</span><span class="mono">Lugar</span><span class="mono">Função</span><span class="mono">Situação</span></div>
+      <div class="linha"><span class="t">2025 — hoje</span><b>Sollus Tecnologia</b><span>Desenvolvimento de software e IA: Sollus Connect e aplicativo Sollus Access, em transição interna a partir do suporte</span><span class="sit at">em curso</span></div>
+      <div class="linha"><span class="t">08/2026 — 08/2028</span><b>UniCarioca</b><span>Análise e Desenvolvimento de Sistemas</span><span class="sit at">cursando</span></div>
+      <div class="linha"><span class="t">05/2021 — 2025</span><b>Sollus Tecnologia</b><span>Técnico de Apoio ao Usuário: service desk, sistemas de ponto e acesso, equipamentos Control iD e Henry, produção de crachás e cartões RFID</span><span class="sit ">concluído</span></div>
+      <div class="linha"><span class="t">11/2020 — 04/2021</span><b>Privilégio Imóveis</b><span>Técnico de Informática: rede, computadores e impressoras, câmeras de CFTV, cabeamento e suporte aos usuários</span><span class="sit ">concluído</span></div>
+      <div class="linha"><span class="t">12/2018 — 05/2020</span><b>Pontual Telecomunicações</b><span>Auxiliar de TI: rede, discagem automática, VoIP, proxy e apoio ao contador com softwares do governo</span><span class="sit ">concluído</span></div>
+      <div class="linha"><span class="t">05/2016 — 11/2018</span><b>TecnoComputer</b><span>Técnico de Informática: rede, manutenção, CFTV, cabeamento e suporte aos usuários</span><span class="sit ">concluído</span></div>
+      <div class="linha"><span class="t">07/2015 — 01/2016</span><b>Pontual Telecomunicações</b><span>Auxiliar de TI: rede, manutenção de computadores e impressoras, VoIP e proxy</span><span class="sit ">concluído</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="projetos">
+  <div class="wrap">
+    <p class="mono kicker rv">05 — Projetos</p>
+    <h2 class="rv">Coisas que eu <span class="roxo">construí</span></h2>
+
+    <article class="pj rv">
+      <div class="num">01</div>
+      <div>
+        <span class="mono">Flask · MySQL</span>
+        <h3>Sollus Connect</h3>
+        <p>Portal interno que reúne propostas, CRM, marketing, chamados, contratos e financeiro em um só lugar.</p>
+        <p class="st">Python · Flask · SQLAlchemy · MySQL · pytest · Gunicorn · Linux</p>
+        <a class="lk" href="https://github.com/victoroviana/sollus-connect" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      </div>
+      <ul>
+        <li>17 módulos com permissões por perfil e trilha de auditoria.</li>
+        <li>Propostas e relatórios em PDF e Word com WeasyPrint e docxtpl.</li>
+        <li>431 testes automatizados rodando em SQLite.</li>
+        <li>Versão pública com dados fictícios, por causa da LGPD.</li>
+      </ul>
+    </article>
+
+    <article class="pj rv">
+      <div class="num">02</div>
+      <div>
+        <span class="mono">React Native · Expo</span>
+        <h3>Sollus Access - Escola</h3>
+        <p>Aplicativo que mostra aos responsáveis as entradas, as saídas, a agenda e os avisos do aluno.</p>
+        <p class="st">React Native · Expo · Supabase · Notificações push</p>
+        <a class="lk" href="https://github.com/victoroviana/connected-access-app" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      </div>
+      <ul>
+        <li>Login por código da escola, com digital ou rosto.</li>
+        <li>Aviso no celular quando o aluno passa na catraca.</li>
+        <li>Liberação de saída para outra pessoa, com QR.</li>
+        <li>Publicação nas lojas com EAS Build e Submit.</li>
+      </ul>
+    </article>
+
+    <article class="pj rv">
+      <div class="num">03</div>
+      <div>
+        <span class="mono">Atendimento</span>
+        <h3>Chat</h3>
+        <p>Módulo de atendimento por mensagens ligado ao portal, para a equipe responder clientes sem sair do Sollus Connect.</p>
+                <span class="lk off">Código privado</span>
+      </div>
+      <ul>
+        <li>Em produção desde novembro de 2026.</li>
+        <li>Código em repositório separado do portal.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="ch" id="ferramentas">
+  <div class="wrap">
+    <p class="mono kicker rv">06 — Ferramentas</p>
+    <h2 class="rv">Com o que eu trabalho</h2>
+    <div class="ferr">
+      <div class="rv"><h4>Backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">pytest</span><span class="chip">WeasyPrint</span><span class="chip">OpenCV</span></div></div>
+      <div class="rv"><h4>Web e mobile</h4><div class="chips"><span class="chip">HTML e CSS</span><span class="chip">JavaScript</span><span class="chip">Jinja</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">EAS Build</span><span class="chip">Supabase</span></div></div>
+      <div class="rv"><h4>Servidor e IA</h4><div class="chips"><span class="chip">Linux</span><span class="chip">Nginx</span><span class="chip">Gunicorn</span><span class="chip">systemd</span><span class="chip">Git</span><span class="chip">Claude</span><span class="chip">LLaMA local</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch fim" id="contato">
+  <div class="wrap">
+    <p class="mono kicker rv">07 — Contato</p>
+    <h2 class="rv">Vamos <span class="roxo">conversar?</span></h2>
+    <div class="acoes rv">
+      <a class="btn pri" href="https://github.com/victoroviana" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/victoroviana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="mailto:oliveira96victor@gmail.com">oliveira96victor@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Victor Viana · Rio de Janeiro · 2026</span>
+    <span class="mono">Feito à mão, em HTML, CSS e JavaScript</span>
+  </div>
+</footer>
+
+<script>
+// barra
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.classList.toggle('on',scrollY>20),{passive:true});
+
+// revelar ao rolar + contadores
+const semMov=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function contar(el){
+  const fim=+el.dataset.n; if(semMov){el.textContent=fim;return}
+  const t0=performance.now();
+  (function passo(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(fim*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)})(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  const n=e.target.querySelector('[data-n]'); if(n)contar(n);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// case: o caminho de um cliente
+const etapas=[
+  {k:'CRM',t:'O contato vira um lead.',p:'O lead entra pelo site ou pelo cadastro da equipe comercial e cai no funil, com responsável, origem e histórico de cada conversa.',
+   c:'<i># lead no funil</i>\n{\n  "empresa": "Empresa Exemplo Ltda",\n  "origem": "formulário do site",\n  "etapa": "primeiro contato",\n  "responsavel": "comercial"\n}',m:['crm','marketing','clientes']},
+  {k:'Proposta',t:'O lead recebe uma proposta.',p:'O vendedor escolhe equipamentos, sistemas e serviços da tabela de preços. O portal calcula os valores e gera o documento pronto para enviar.',
+   c:'<i># proposta gerada</i>\nitens      = equipamentos + sistemas + serviços\ndocumento  = modelo + dados do cliente\nsaida      = proposta.pdf',m:['propostas','clientes']},
+  {k:'Contrato',t:'A proposta aceita vira contrato.',p:'O contrato nasce com os dados da proposta, segue um modelo de texto e fica acompanhado até a assinatura, com lembretes por e-mail.',
+   c:'<i># ciclo do contrato</i>\nrascunho → enviado → assinado\n              ↑\n      lembrete por e-mail',m:['contratos','notificacoes']},
+  {k:'Chamado',t:'O cliente passa a ser atendido.',p:'Instalações e pedidos de suporte viram chamados com responsável, prazo e histórico. A equipe vê o que está atrasado e o cliente é avisado a cada passo.',
+   c:'<i># chamado</i>\naberto → em atendimento → resolvido\nprazo: acompanhado todos os dias\naviso: equipe e cliente',m:['chamados','sollus_tickets','suporte','formularios_instalacao','chat']},
+  {k:'Financeiro',t:'E tudo fecha no financeiro.',p:'O que foi vendido e contratado aparece no financeiro, e cada ação fica registrada na trilha de auditoria.',
+   c:'<i># quem fez o quê</i>\nusuário · ação · registro · data\ntudo guardado na auditoria',m:['financeiro','audit','notas']}
+];
+const modulos=['propostas','crm','marketing','clientes','contratos','chamados','sollus_tickets','suporte','chat','financeiro','formularios_instalacao','notas','notificacoes','ausencias','atualizacoes','cracha','audit'];
+const elP=document.getElementById('passos'),elPalco=document.getElementById('palco'),elM=document.getElementById('mods');
+elM.innerHTML=modulos.map(m=>`<span class="chip" data-m="${m}">${m}</span>`).join('');
+elP.innerHTML=etapas.map((e,i)=>`<button role="tab" data-i="${i}"><span>0${i+1}</span><b>${e.k}</b></button>`).join('');
+let atual=0,giro;
+function mostrar(i){
+  atual=i;const e=etapas[i];
+  elP.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+  elPalco.innerHTML=`<div class="fade"><span class="mono">Etapa 0${i+1} de 0${etapas.length} · ${e.k}</span><h3>${e.t}</h3><p>${e.p}</p><pre>${e.c}</pre><div class="trilho"><i style="width:${(i+1)/etapas.length*100}%"></i></div></div>`;
+  elM.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',e.m.includes(c.dataset.m)));
+}
+elP.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;clearInterval(giro);mostrar(+b.dataset.i)});
+mostrar(0);
+if(!semMov){
+  new IntersectionObserver(es=>{
+    clearInterval(giro);
+    if(es[0].isIntersecting)giro=setInterval(()=>mostrar((atual+1)%etapas.length),5000);
+  },{threshold:.4}).observe(elPalco);
+}
+
+// fundo do topo: rede de pontos
+(function(){
+  const c=document.getElementById('rede'),x=c.getContext('2d');let w,h,pts=[],mx=-999,my=-999,vis=true;
+  function tam(){const r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+    const n=Math.min(90,Math.round(w*h/16000));pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+  function des(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+    for(let i=0;i<pts.length;i++){const a=pts[i];
+      for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<130){x.strokeStyle=`rgba(168,85,247,${(1-d/130)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+      const dm=Math.hypot(a.x-mx,a.y-my),perto=dm<160;
+      x.fillStyle=perto?'#d8b4fe':'rgba(168,85,247,.8)';x.beginPath();x.arc(a.x,a.y,perto?2.6:1.5,0,7);x.fill()}
+    if(vis&&!semMov)requestAnimationFrame(des);
+  }
+  addEventListener('resize',tam);
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;des()}else vis=v}).observe(c);
+  tam();des();
+})();
+</script>
+</body>
+</html>
